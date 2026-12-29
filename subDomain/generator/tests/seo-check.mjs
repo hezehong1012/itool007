@@ -48,6 +48,10 @@ for (const file of html) {
 
   if (/tools007/.test(body)) errors.push(`${rel}: still references tools007`);
 
+  /* 未替换的模板 / i18n 占位符会直接显示给用户（如 {{t.badgeFree}}），一律拦截 */
+  const leftover = body.match(/\{\{[^}]{1,40}\}\}/g);
+  if (leftover) errors.push(`${rel}: unresolved placeholder ${leftover.slice(0, 3).join(' ')}`);
+
   if (is404) {
     if (!/noindex/.test(body)) errors.push(`${rel}: 404 page must be noindex`);
     continue;

@@ -56,6 +56,7 @@ export function build() {
 
     const html = renderTemplate(tpl, {
       ...localeMap(t),
+      ...localeMap(t.labels),
       langlinks: langLinks(site, loc.code),
       lang: loc.htmlLang,
       base: BASE,

@@ -83,6 +83,23 @@ for (const [host, path, needle] of [
   check(`single h1 ${host}${path}`, (html.match(/<h1[\s>]/g) || []).length === 1);
 }
 
+/* 1b. 页面引用的静态子资源必须 200（旧 bug：/random/css/style.css 被当成语言段判 404） */
+for (const [host, pagePath] of [
+  [SITES.number.host, '/random/jp/'],
+  [SITES.qrcode.host, '/jp/'],
+  [SITES.password.host, '/jp/'],
+  [SITES.short.host, '/jp/']
+]) {
+  const html = await (await call(host, pagePath)).text();
+  const refs = [...html.matchAll(/(?:href|src)="(\/[^"]+\.(?:css|js|json|png|svg|ico))"/g)].map((m) => m[1]);
+  check(`asset refs found ${host}`, refs.length > 0, `refs=${refs.length}`);
+  for (const ref of [...new Set(refs)]) {
+    const res = await call(host, ref);
+    const ct = res.headers.get('Content-Type') || '';
+    check(`asset 200 ${host}${ref}`, res.status === 200 && /css|javascript|json/.test(ct), `status=${res.status} ct=${ct}`);
+  }
+}
+
 /* 2. 根路径按语言 302 */
 {
   const res = await call(SITES.qrcode.host, '/');

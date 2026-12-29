@@ -6,9 +6,13 @@
 (function () {
   'use strict';
   var BASE = window.__BASE__ || '';
-  /* 有独立 HTML 的语言（切过去是真实 URL）→ URL 目录 */
+  /* 有独立 HTML 的语言（切过去是真实 URL）→ URL 目录
+   * 必须与 site.config.mjs 的 LOCALES 一一对应，否则菜单会把已有静态页的语言
+   * 退化成端内替换（同一语言出现两套渲染），或跳到不存在的目录 */
   var CORE = {
-    ja: '/jp', en: '/en', 'zh-cn': '/zh-cn', 'zh-tw': '/zh-tw'
+    ja: '/jp', en: '/en', 'zh-cn': '/zh-cn', 'zh-tw': '/zh-tw',
+    de: '/de', es: '/es', fr: '/fr', hi: '/hi', id: '/id',
+    'pt-br': '/pt-br', ar: '/ar', vi: '/vi'
   };
   /* 所有已生成的语言目录：切语言时用来剥离当前语言前缀 */
   var LANG_DIRS = ['/jp', '/en', '/zh-cn', '/zh-tw', '/de', '/es', '/fr', '/hi', '/id', '/pt-br', '/ar', '/vi'];

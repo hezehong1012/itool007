@@ -137,6 +137,16 @@ async function serveToolHost(request, env, ctx, url, site) {
   if (p === base + '/') return redirect(base + '/' + lang + '/' + url.search);
   if (base && !p.startsWith(base + '/')) return notFound(env, url, site.id);
 
+  /* 静态子资源（css / js / json / vendor / 图片等）必须在语言路由之前放行，
+   * 否则 /random/css/style.css 会被当成语言段 'css' 判 404，页面会变成无样式 + JS 全挂 */
+  if (p === '/favicon.ico') return new Response(null, { status: 204 });
+  const lastSegment = p.split('/').pop() || '';
+  if ((request.method === 'GET' || request.method === 'HEAD') && /\.[A-Za-z0-9]{1,6}$/.test(lastSegment)) {
+    const assetRes = await serveAsset(request, env, url, site.id, p);
+    if (assetRes.status !== 404) return withSecurity(assetRes);
+    return notFound(env, url, site.id);
+  }
+
   const rest = base ? p.slice(base.length) : p;           // '/jp/…' 或者 '/'
   const segs = rest.split('/').filter(Boolean);            // ['jp','privacy']
   if (!segs.length) return redirect((base || '') + '/' + lang + '/' + url.search);
