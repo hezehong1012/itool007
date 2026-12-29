@@ -1,0 +1,34 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Tous les outils",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Générateur de mot de passe — Aléatoire et sûr",
+    "meta_desc": "Créez des mots de passe aléatoires solides dans votre navigateur grâce à l'aléa cryptographique. Longueur, types de caractères et quantité. Gratuit, sans inscription.",
+    "h1": "Générateur de mot de passe",
+    "lead": "Créez immédiatement un mot de passe fort et aléatoire, directement dans votre navigateur.",
+    "length": "Longueur",
+    "count": "Quantité",
+    "uppercase": "Majuscules (A-Z)",
+    "lowercase": "Minuscules (a-z)",
+    "numbers": "Chiffres (0-9)",
+    "symbols": "Symboles (!@#$ etc.)",
+    "exclude_similar": "Exclure les caractères similaires (0, O, 1, l)",
+    "generate": "Générer le mot de passe",
+    "result": "Votre mot de passe",
+    "no_result": "Cliquez sur Générer pour créer un mot de passe.",
+    "copy": "Copier",
+    "copy_all": "Tout copier",
+    "copied": "Copié",
+    "copied_all": "Tout copié",
+    "strength": "Robustesse",
+    "strength_1": "Faible",
+    "strength_2": "Moyen",
+    "strength_3": "Fort",
+    "strength_4": "Très fort",
+    "privacy_pill": "Généré dans votre navigateur — jamais envoyé à un serveur",
+    "err_no_charset": "Sélectionnez au moins un jeu de caractères."
+  }
+}

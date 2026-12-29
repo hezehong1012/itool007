@@ -16,13 +16,28 @@ import { INDEXNOW_KEY, SITES, SHORT_CODE_HOST, siteByHost, localesFor } from '..
 import { handleLlm, json } from './llm.js';
 import { handleShorten, handleStats, handleRedirect, handleAdmin } from './short-links.js';
 
+/* Accept-Language 里的地区标签映射到语言目录：一语言一页，多地区共用一个 URL */
 const LANG_ALIAS = {
   ja: 'jp', jp: 'jp',
-  en: 'en', 'en-us': 'en', 'en-gb': 'en',
+  en: 'en', 'en-us': 'en', 'en-gb': 'en', 'en-ng': 'en', 'en-au': 'en', 'en-ca': 'en', 'en-in': 'en',
   zh: 'zh-cn', 'zh-cn': 'zh-cn', 'zh-hans': 'zh-cn',
-  'zh-tw': 'zh-tw', 'zh-hant': 'zh-tw',
-  de: 'de', es: 'es', fr: 'fr', hi: 'hi', id: 'id',
-  'pt-br': 'pt-br', pt: 'pt-br', ar: 'ar', vi: 'vi'
+  'zh-tw': 'zh-tw', 'zh-hant': 'zh-tw', 'zh-hk': 'zh-tw',
+  de: 'de', 'de-de': 'de', 'de-at': 'de', 'de-ch': 'de',
+  es: 'es', 'es-mx': 'es', 'es-es': 'es', 'es-ar': 'es', 'es-co': 'es',
+  fr: 'fr', 'fr-fr': 'fr', 'fr-ca': 'fr',
+  hi: 'hi', 'hi-in': 'hi',
+  id: 'id', 'id-id': 'id', 'in': 'id',
+  'pt-br': 'pt-br', 'pt': 'pt-br', 'pt-pt': 'pt-br',
+  ar: 'ar', 'ar-eg': 'ar', 'ar-sa': 'ar', 'ar-ae': 'ar',
+  vi: 'vi', 'vi-vn': 'vi',
+  ur: 'ur', 'ur-pk': 'ur', 'ur-in': 'ur',
+  bn: 'bn', 'bn-bd': 'bn', 'bn-in': 'bn',
+  ru: 'ru', 'ru-ru': 'ru',
+  am: 'am', 'am-et': 'am',
+  tl: 'tl', 'tl-ph': 'tl', fil: 'tl', 'fil-ph': 'tl',
+  fa: 'fa', 'fa-ir': 'fa', 'fa-af': 'fa',
+  tr: 'tr', 'tr-tr': 'tr',
+  th: 'th', 'th-th': 'th'
 };
 
 function pickLang(request, site) {
@@ -130,12 +145,16 @@ async function serveToolHost(request, env, ctx, url, site) {
   /* 语言默认化与规范化 */
   const lang = pickLang(request, site);
   const langCodes = localesFor(site).map((l) => l.code);
-  const core = localesFor(site).filter((l) => l.core).map((l) => l.code);
 
   if (p === '/') return redirect(base + '/' + lang + '/' + url.search);
   if (base && p === base) return redirect(base + '/', 301);
   if (p === base + '/') return redirect(base + '/' + lang + '/' + url.search);
   if (base && !p.startsWith(base + '/')) return notFound(env, url, site.id);
+
+  /* 隐私页只保留英文一套：不带语言的 /privacy/ 与所有非英语语言一律 301 到 /en/privacy/ */
+  if (p === base + '/privacy' || p === base + '/privacy/') {
+    return redirect(base + '/en/privacy/', 301);
+  }
 
   /* 静态子资源（css / js / json / vendor / 图片等）必须在语言路由之前放行，
    * 否则 /random/css/style.css 会被当成语言段 'css' 判 404，页面会变成无样式 + JS 全挂 */
@@ -156,12 +175,12 @@ async function serveToolHost(request, env, ctx, url, site) {
 
   if (segs.length === 1 && !rest.endsWith('/')) return redirect(base + '/' + maybeLang + '/' + url.search, 301);
 
-  /* 私隱页：只保留核心 4 语言，其余 301 到英文（同一内容不做多 URL） */
-  if (segs[1] === 'privacy' && !core.includes(maybeLang)) {
-    return redirect(base + '/en/privacy/' + url.search, 301);
-  }
-  if (segs.length === 2 && segs[1] === 'privacy' && !rest.endsWith('/')) {
-    return redirect(base + '/' + maybeLang + '/privacy/' + url.search, 301);
+  /* 隐私页：只有 /en/privacy/ 是真实页面，其余语言 301 到英文（同一内容不做多 URL） */
+  if (segs[1] === 'privacy') {
+    if (segs.length === 2 && !rest.endsWith('/')) {
+      return redirect(base + '/' + maybeLang + '/privacy/' + url.search, 301);
+    }
+    if (maybeLang !== 'en') return redirect(base + '/en/privacy/' + url.search, 301);
   }
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {

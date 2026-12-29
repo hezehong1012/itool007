@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Tüm araçlar",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "URL Kısaltıcı — Ücretsiz kısa bağlantı ve QR kod",
+    "meta_desc": "Uzun URL'leri ücretsiz kısaltın. Tıklama sayacıyla birlikte anında kısa bağlantı ve QR kod alın. Kayıt gerekmez.",
+    "h1": "URL Kısaltıcı",
+    "lead": "Uzun bir URL yapıştırın, anında kısa bağlantı ve QR kod alın.",
+    "url_label": "Kısaltılacak URL",
+    "url_placeholder": "https://example.com/cok/uzun/bir/yol...",
+    "shorten_btn": "URL'yi kısalt",
+    "shortening": "Oluşturuluyor...",
+    "result_title": "Kısa bağlantınız",
+    "result_placeholder": "Kısa bağlantınız burada görünecek.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı!",
+    "qr_title": "QR Kod",
+    "qr_download": "QR indir",
+    "qr_hint": "Kısa bağlantınızın QR kodunu tarayın veya indirin.",
+    "clicks": "Tıklama",
+    "clicks_unit": "",
+    "privacy": "Ücretsiz · Kayıt yok · Tıklamalar otomatik sayılır",
+    "retention": "Kısa bağlantılar 1 yıl saklanır, sonra otomatik silinir.",
+    "err_empty": "Lütfen bir URL girin.",
+    "err_invalid": "Lütfen geçerli bir URL girin (http:// veya https://).",
+    "err_failed": "URL kısaltılamadı. Lütfen tekrar deneyin."
+  }
+}

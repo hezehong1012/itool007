@@ -71,7 +71,7 @@ for (const file of html) {
     indexable.push(expected);
 
     if (!/hreflang=["']x-default["']/.test(body)) errors.push(`${rel}: missing x-default`);
-    if (!/hreflang=["']ja["'][^>]+href=["'][^"']*\/jp\//.test(body)) warns.push(`${rel}: no ja hreflang to /jp/`);
+    if (!/hreflang=["']ja(-JP)?["'][^>]+href=["'][^"']*\/jp\//.test(body)) warns.push(`${rel}: no ja/ja-JP hreflang to /jp/`);
     if (/hreflang=["']x-default["'][^>]+href=["']([^"']+)["']/.test(body)) {
       const xdef = body.match(/hreflang=["']x-default["'][^>]+href=["']([^"']+)["']/)[1];
       if (!/(\/jp\/|\/random\/jp\/)$/.test(xdef)) errors.push(`${rel}: x-default -> ${xdef} (expected /jp/)`);
@@ -79,7 +79,8 @@ for (const file of html) {
 
     const title = (body.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
     if (title.trim().length < 15 || title.trim().length > 70) warns.push(`${rel}: title length ${title.trim().length}`);
-    const desc = (body.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) || [])[1] || '';
+    const desc = (body.match(/<meta[^>]+name=["']description["'][^>]+content="([^"]*)"/i)
+      || body.match(/<meta[^>]+name=["']description["'][^>]+content='([^']*)'/i) || [])[1] || '';
     /* 中日韩文本按字符计，字数阈值比拉丁文低 */
     const cjk = (desc.match(/[\u3040-\u30ff\u4e00-\u9fff]/g) || []).length;
     const minDesc = cjk > desc.length * 0.3 ? 30 : 60;
@@ -121,6 +122,29 @@ for (const site of Object.values(SITES)) {
 
   const key = readText(join(DIST_DIR, site.id, `${INDEXNOW_KEY}.txt`)).trim();
   if (key !== INDEXNOW_KEY) errors.push(`${site.id}: indexnow key file wrong`);
+}
+
+/* 多地区标签：英语 /en/ 必须同时输出 en-US、en-GB、en-NG 指向同一 URL（一语言一页，不拆国家子页） */
+{
+  const enPage = readText(join(DIST_DIR, 'number', 'random', 'en', 'index.html'));
+  const url = `https://${SITES.number.host}/random/en/`;
+  for (const tag of ['en-US', 'en-GB', 'en-NG']) {
+    const re = new RegExp(`hreflang=["']${tag}["'][^>]+href=["']${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`);
+    if (!re.test(enPage)) errors.push(`number/random/en: missing hreflang ${tag} → ${url}`);
+  }
+  /* 同一 hreflang 值不得重复出现（重复会让 Google 忽略整组） */
+  const tags = [...enPage.matchAll(/hreflang=["']([^"']+)["']/g)].map((m) => m[1]);
+  if (new Set(tags).size !== tags.length) errors.push('number/random/en: duplicate hreflang values');
+}
+
+/* 隐私页只留英文一套：每个站点的 privacy 目录必须只有 en */
+for (const site of Object.values(SITES)) {
+  const priv = html
+    .map((f) => relative(DIST_DIR, f).split(sep).join('/'))
+    .filter((r) => r.startsWith(`${site.id}/`) && r.endsWith('/privacy/index.html'));
+  if (priv.length !== 1 || !priv[0].endsWith('/en/privacy/index.html')) {
+    errors.push(`${site.id}: privacy pages should be en only, got ${priv.join(', ') || 'none'}`);
+  }
 }
 
 for (const w of warns) console.warn('WARN  ' + w);

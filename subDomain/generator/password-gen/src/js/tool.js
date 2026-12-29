@@ -59,6 +59,12 @@
   }
 
   function labelFor(level) {
+    /* 优先取构建注入的本地化文案（data-s1…data-s4），缺失时回落到内置表 */
+    var host = document.getElementById('strength');
+    if (host) {
+      var injected = host.getAttribute('data-s' + level);
+      if (injected && injected.indexOf('{{') === -1) return injected;
+    }
     var lang = (document.documentElement.lang || 'ja').toLowerCase();
     var map = {
       ja:     ['弱い', '普通', '強い', '非常に強い'],
@@ -184,4 +190,22 @@
 
   quick.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-count') === '5'); });
   generate();
+})();
+
+/* 语言菜单：右上角地球按钮 + 下拉，与 qrcode 站同一套交互（20 语言时不占首屏） */
+(function () {
+  var toggle = document.getElementById('lang-toggle');
+  var menu = document.getElementById('lang-menu');
+  if (!toggle || !menu) return;
+  function close() { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.hidden;
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.lang-wrap')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();

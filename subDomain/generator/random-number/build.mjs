@@ -1,11 +1,11 @@
 /* random-number — number.itool007.com 构建（Node 标准模块，零依赖）
- * ページ: /random/{lang}/（12 言語） + /random/{lang}/privacy/（核心 4 言語）
- * 出力:   generator/dist/number/random/…
+ * 页面: /random/{lang}/（20 语言） + /random/en/privacy/（隐私页只留英文一套）
+ * 输出:   generator/dist/number/random/…
  */
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  SITES, localesFor, absUrl, pathFor, hreflangBlock, langLinks,
+  SITES, localesFor, localesWithPack, absUrl, pathFor, hreflangBlock, langLinks,
   finalizePage, writeFile, outDir, copyDir, renderTemplate, localeMap,
   readJson, readText, writeSiteFiles, relatedAnchors, BRAND
 } from '../lib/site.mjs';
@@ -15,8 +15,9 @@ const site = SITES.number;
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const OUT = outDir(site);
-const LOCALES = localesFor(site);
-const PRIVACY_LOCALES = LOCALES.filter((l) => l.core);
+/* 语言包缺失的语言不会进站：新增语言先放文案，sitemap / hreflang 自动跟着走 */
+const LOCALES = localesWithPack(site, join(SRC, 'locales'));
+const PRIVACY_LOCALES = LOCALES.filter((l) => l.code === 'en');
 const BASE = site.base;
 
 function jsonLdHome(t, loc) {
@@ -67,8 +68,8 @@ export function build() {
 
   for (const loc of LOCALES) {
     const t = readJson(join(SRC, 'locales', `${loc.file}.json`));
-    /* 隐私页只做核心 4 语言；其他语言页上的隐私链接直接指向英文页，避免 404 / 多跳 */
-    const privacyPath = loc.core ? pathFor(site, loc, 'privacy') : `${BASE}/en/privacy/`;
+    /* 隐私页只保留英文；其他语言的页脚一律指向 /en/privacy/（由 Worker 301 兜底） */
+    const privacyPath = `${BASE}/en/privacy/`;
     const common = {
       ...localeMap(t),
       lang: loc.htmlLang,
@@ -92,7 +93,7 @@ export function build() {
     writeFile(homePage, finalizePage(inlineLocale(homeHtml, t, loc), { site, loc, page: 'home' }));
     pages.push(homePage);
 
-    if (!loc.core) continue;
+    if (loc.code !== 'en') continue;
 
     const privHtml = renderTemplate(privacyTpl, {
       ...common,

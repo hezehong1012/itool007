@@ -15,14 +15,14 @@ import {
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  BRAND, INDEXNOW_KEY, LASTMOD, SITES, TOOL_LABELS, localesFor
+  BRAND, INDEXNOW_KEY, LASTMOD, SITES, TOOL_LABELS, PRIVACY_LABELS, LOCALES, localesFor
 } from '../site.config.mjs';
 
 export const LIB_DIR = dirname(fileURLToPath(import.meta.url));
 export const GEN_DIR = dirname(LIB_DIR);
 export const DIST_DIR = join(GEN_DIR, 'dist');
 
-export { BRAND, INDEXNOW_KEY, LASTMOD, SITES, TOOL_LABELS, localesFor };
+export { BRAND, INDEXNOW_KEY, LASTMOD, SITES, TOOL_LABELS, PRIVACY_LABELS, LOCALES, localesFor };
 
 export function outDir(site) {
   return join(DIST_DIR, site.id);
@@ -40,14 +40,26 @@ export function absUrl(site, loc, page = 'home') {
 }
 
 /* 语言目录永远显式出现（/jp/、/en/…），默认语言也有独立 URL，
- * 避免「同一内容两个 URL」；根路径与 /{动作}/ 由 Worker 302 到 /{动作}/jp/。 */
+ * 避免「同一内容两个 URL」；根路径与 /{动作}/ 由 Worker 302 到 /{动作}/jp/。
+ *
+ * 一个语言可对应多个地区标签（英语 /en/ ← en-US、en-GB、en-NG），
+ * 每个标签都要输出一条 alternate，全部指向同一个 URL。 */
 export function hreflangBlock(site, page = 'home', locales) {
   const list = locales || localesFor(site);
-  const lines = list.map(
-    (l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${absUrl(site, l, page)}">`
-  );
+  const lines = [];
+  for (const l of list) {
+    const tags = l.hreflangTags && l.hreflangTags.length ? l.hreflangTags : [l.hreflang];
+    for (const tag of tags) {
+      lines.push(`<link rel="alternate" hreflang="${tag}" href="${absUrl(site, l, page)}">`);
+    }
+  }
   lines.push(`<link rel="alternate" hreflang="x-default" href="${absUrl(site, list[0], page)}">`);
   return lines.join('\n');
+}
+
+/* 只构建「语言包已存在」的语言：新增语言先放文案再自动进站，缺包不会被算进 sitemap/hreflang */
+export function localesWithPack(site, localesDir) {
+  return localesFor(site).filter((l) => existsSync(join(localesDir, `${l.file}.json`)));
 }
 
 export function langLinks(site, currentCode, page = 'home', locales) {
@@ -73,11 +85,17 @@ export function relatedAnchors(site, lang) {
     });
 }
 
+/* 隐私页只保留英文一套：所有语言的页脚都指向 /en/privacy/（由 Worker 301 兜底） */
+export function privacyUrl(site) {
+  return `https://${site.host}${site.base || ''}/en/privacy/`;
+}
+
 export function siblingsBlock(site, lang) {
   const code = TOOL_LABELS[site.id] && TOOL_LABELS[site.id][lang] ? lang : 'en';
   const items = relatedAnchors(site, lang);
-  const privacyLabel = { 'jp': 'プライバシー', 'en': 'Privacy Policy', 'zh-cn': '隐私政策', 'zh-tw': '隱私權政策' }[code] || 'Privacy Policy';
-  items.push(`<a href="${(site.base || '')}/${code}/privacy/" rel="privacy">${privacyLabel}</a>`);
+  const privacyLabel = PRIVACY_LABELS[code] || PRIVACY_LABELS.en;
+  const privacyPath = `${site.base || ''}/en/privacy/`;
+  items.push(`<a href="${privacyPath}" rel="privacy">${privacyLabel}</a>`);
   const aria = code === 'jp' ? '関連ツール' : 'Related tools';
   return `<nav class="siblings" aria-label="${aria}" data-generated="siblings">\n      ${items.join('\n      ')}\n    </nav>`;
 }

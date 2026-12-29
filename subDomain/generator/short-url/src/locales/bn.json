@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "সব টুল",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "URL শর্টনার — ফ্রি ছোট লিংক ও QR কোড",
+    "meta_desc": "লম্বা URL ফ্রিতে ছোট করুন। সঙ্গে সঙ্গে ছোট লিংক ও QR কোড পান, ক্লিক গণনাসহ। সাইন আপ লাগবে না।",
+    "h1": "URL শর্টনার",
+    "lead": "লম্বা URL পেস্ট করে সঙ্গে সঙ্গে ছোট লিংক ও QR কোড পান।",
+    "url_label": "যে URL ছোট করবেন",
+    "url_placeholder": "https://example.com/khub/lomba/path...",
+    "shorten_btn": "URL ছোট করুন",
+    "shortening": "তৈরি হচ্ছে...",
+    "result_title": "আপনার ছোট লিংক",
+    "result_placeholder": "আপনার ছোট লিংক এখানে দেখা যাবে।",
+    "copy": "কপি",
+    "copied": "কপি হয়েছে!",
+    "qr_title": "QR কোড",
+    "qr_download": "QR ডাউনলোড",
+    "qr_hint": "আপনার ছোট লিংকের QR কোড স্ক্যান বা ডাউনলোড করুন।",
+    "clicks": "ক্লিক",
+    "clicks_unit": "",
+    "privacy": "ফ্রি · সাইন আপ নেই · ক্লিক স্বয়ংক্রিয়ভাবে গণনা হয়",
+    "retention": "ছোট লিংক ১ বছর রাখা হয়, এরপর স্বয়ংক্রিয়ভাবে মুছে যায়।",
+    "err_empty": "অনুগ্রহ করে একটি URL দিন।",
+    "err_invalid": "সঠিক URL দিন (http:// বা https://)।",
+    "err_failed": "URL ছোট করা যায়নি। আবার চেষ্টা করুন।"
+  }
+}

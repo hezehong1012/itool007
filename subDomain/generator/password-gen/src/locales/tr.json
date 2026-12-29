@@ -1,0 +1,34 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Tüm araçlar",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Şifre Üretici — Güvenli rastgele şifreler",
+    "meta_desc": "Tarayıcınızda kriptografik rastgelelikle güçlü şifreler oluşturun. Uzunluk, karakter türleri ve adet belirleyin. Ücretsiz, kayıt gerekmez.",
+    "h1": "Şifre Üretici",
+    "lead": "Tarayıcınızda anında güçlü ve rastgele bir şifre oluşturun.",
+    "length": "Uzunluk",
+    "count": "Adet",
+    "uppercase": "Büyük harf (A-Z)",
+    "lowercase": "Küçük harf (a-z)",
+    "numbers": "Rakamlar (0-9)",
+    "symbols": "Semboller (!@#$ vb.)",
+    "exclude_similar": "Benzer karakterleri hariç tut (0, O, 1, l)",
+    "generate": "Şifre oluştur",
+    "result": "Şifreniz",
+    "no_result": "Şifre oluşturmak için Oluştur'a basın.",
+    "copy": "Kopyala",
+    "copy_all": "Tümünü kopyala",
+    "copied": "Kopyalandı",
+    "copied_all": "Tümü kopyalandı",
+    "strength": "Güç",
+    "strength_1": "Zayıf",
+    "strength_2": "Orta",
+    "strength_3": "Güçlü",
+    "strength_4": "Çok güçlü",
+    "privacy_pill": "Tarayıcınızda oluşturulur — sunucuya asla gönderilmez",
+    "err_no_charset": "En az bir karakter seti seçin."
+  }
+}

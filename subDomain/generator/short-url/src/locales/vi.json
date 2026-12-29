@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Tất cả công cụ",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Rút gọn URL — Liên kết ngắn miễn phí và mã QR",
+    "meta_desc": "Rút gọn URL dài miễn phí. Nhận ngay liên kết ngắn và mã QR kèm đếm lượt nhấp. Không cần đăng ký.",
+    "h1": "Rút gọn URL",
+    "lead": "Dán URL dài để nhận ngay liên kết ngắn và mã QR.",
+    "url_label": "URL cần rút gọn",
+    "url_placeholder": "https://example.com/duong/dan/rat/dai...",
+    "shorten_btn": "Rút gọn URL",
+    "shortening": "Đang tạo...",
+    "result_title": "Liên kết ngắn của bạn",
+    "result_placeholder": "Liên kết ngắn sẽ hiện ở đây.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép!",
+    "qr_title": "Mã QR",
+    "qr_download": "Tải mã QR",
+    "qr_hint": "Quét hoặc tải mã QR cho liên kết ngắn của bạn.",
+    "clicks": "Lượt nhấp",
+    "clicks_unit": "",
+    "privacy": "Miễn phí · Không đăng ký · Lượt nhấp được đếm tự động",
+    "retention": "Liên kết ngắn được lưu 1 năm, sau đó tự động xóa.",
+    "err_empty": "Vui lòng nhập URL.",
+    "err_invalid": "Vui lòng nhập URL hợp lệ (http:// hoặc https://).",
+    "err_failed": "Không thể rút gọn URL. Vui lòng thử lại."
+  }
+}

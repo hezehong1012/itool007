@@ -1,0 +1,34 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Lahat ng tool",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Password Generator — Ligtas na random na password",
+    "meta_desc": "Gumawa ng malakas na random na password sa browser gamit ang cryptographic randomness. Itakda ang haba, uri ng character at bilang. Libre, walang sign-up.",
+    "h1": "Password Generator",
+    "lead": "Gumawa agad ng malakas at random na password, sa loob mismo ng browser mo.",
+    "length": "Haba",
+    "count": "Bilang",
+    "uppercase": "Malalaking titik (A-Z)",
+    "lowercase": "Maliliit na titik (a-z)",
+    "numbers": "Numero (0-9)",
+    "symbols": "Simbolo (!@#$ atbp.)",
+    "exclude_similar": "Iwasan ang magkatulad na character (0, O, 1, l)",
+    "generate": "Gumawa ng password",
+    "result": "Ang password mo",
+    "no_result": "Pindutin ang Gumawa para makabuo ng password.",
+    "copy": "Kopyahin",
+    "copy_all": "Kopyahin lahat",
+    "copied": "Nakopya",
+    "copied_all": "Nakopya lahat",
+    "strength": "Lakas",
+    "strength_1": "Mahina",
+    "strength_2": "Katamtaman",
+    "strength_3": "Malakas",
+    "strength_4": "Napakalakas",
+    "privacy_pill": "Ginawa sa browser — hindi kailanman ipinapadala sa server",
+    "err_no_charset": "Pumili ng kahit isang set ng character."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Lahat ng tool",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "URL Shortener — Libreng maikling link at QR code",
+    "meta_desc": "Paikliin ang mahahabang URL nang libre. Makakuha agad ng maikling link at QR code na may bilang ng click. Walang sign-up.",
+    "h1": "URL Shortener",
+    "lead": "I-paste ang mahabang URL para makakuha agad ng maikling link at QR code.",
+    "url_label": "URL na paikliin",
+    "url_placeholder": "https://example.com/napaka/habang/path...",
+    "shorten_btn": "Paikliin ang URL",
+    "shortening": "Ginagawa...",
+    "result_title": "Ang maikling link mo",
+    "result_placeholder": "Lalabas dito ang maikling link mo.",
+    "copy": "Kopyahin",
+    "copied": "Nakopya!",
+    "qr_title": "QR Code",
+    "qr_download": "I-download ang QR",
+    "qr_hint": "I-scan o i-download ang QR code ng maikling link mo.",
+    "clicks": "Mga click",
+    "clicks_unit": "",
+    "privacy": "Libre · Walang sign-up · Awtomatikong binibilang ang click",
+    "retention": "Ang maiikling link ay itinatago nang 1 taon, pagkatapos ay awtomatikong binubura.",
+    "err_empty": "Maglagay ng URL.",
+    "err_invalid": "Maglagay ng valid na URL (http:// o https://).",
+    "err_failed": "Hindi mapaikli ang URL. Subukan muli."
+  }
+}

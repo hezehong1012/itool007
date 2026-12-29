@@ -1,0 +1,34 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Semua alat",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Pembuat Kata Sandi — Acak dan aman",
+    "meta_desc": "Buat kata sandi acak yang kuat di browser dengan keacakan kriptografis. Atur panjang, jenis karakter, dan jumlah. Gratis, tanpa pendaftaran.",
+    "h1": "Pembuat Kata Sandi",
+    "lead": "Buat kata sandi acak yang kuat seketika, langsung di browser Anda.",
+    "length": "Panjang",
+    "count": "Jumlah",
+    "uppercase": "Huruf besar (A-Z)",
+    "lowercase": "Huruf kecil (a-z)",
+    "numbers": "Angka (0-9)",
+    "symbols": "Simbol (!@#$ dll.)",
+    "exclude_similar": "Kecualikan karakter mirip (0, O, 1, l)",
+    "generate": "Buat kata sandi",
+    "result": "Kata sandi Anda",
+    "no_result": "Tekan Buat untuk menghasilkan kata sandi.",
+    "copy": "Salin",
+    "copy_all": "Salin semua",
+    "copied": "Tersalin",
+    "copied_all": "Semua tersalin",
+    "strength": "Kekuatan",
+    "strength_1": "Lemah",
+    "strength_2": "Cukup",
+    "strength_3": "Kuat",
+    "strength_4": "Sangat kuat",
+    "privacy_pill": "Dibuat di browser — tidak pernah dikirim ke server",
+    "err_no_charset": "Pilih setidaknya satu set karakter."
+  }
+}

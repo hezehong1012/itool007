@@ -1,0 +1,34 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Todas las herramientas",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Generador de contraseñas — Contraseñas seguras",
+    "meta_desc": "Crea contraseñas aleatorias seguras en tu navegador con aleatoriedad criptográfica. Define longitud, tipos de caracteres y cantidad. Gratis y sin registro.",
+    "h1": "Generador de contraseñas",
+    "lead": "Crea al instante una contraseña segura y aleatoria, directamente en tu navegador.",
+    "length": "Longitud",
+    "count": "Cantidad",
+    "uppercase": "Mayúsculas (A-Z)",
+    "lowercase": "Minúsculas (a-z)",
+    "numbers": "Números (0-9)",
+    "symbols": "Símbolos (!@#$ etc.)",
+    "exclude_similar": "Excluir caracteres similares (0, O, 1, l)",
+    "generate": "Generar contraseña",
+    "result": "Tu contraseña",
+    "no_result": "Pulsa Generar para crear una contraseña.",
+    "copy": "Copiar",
+    "copy_all": "Copiar todo",
+    "copied": "Copiado",
+    "copied_all": "Todo copiado",
+    "strength": "Seguridad",
+    "strength_1": "Débil",
+    "strength_2": "Media",
+    "strength_3": "Fuerte",
+    "strength_4": "Muy fuerte",
+    "privacy_pill": "Generada en tu navegador: nunca se envía a un servidor",
+    "err_no_charset": "Selecciona al menos un conjunto de caracteres."
+  }
+}

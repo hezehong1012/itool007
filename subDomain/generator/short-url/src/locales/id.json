@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Semua alat",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Pemendek URL — Tautan pendek gratis dan QR",
+    "meta_desc": "Pendekkan URL panjang secara gratis. Dapatkan tautan pendek dan kode QR seketika, lengkap dengan penghitung klik. Tanpa pendaftaran.",
+    "h1": "Pemendek URL",
+    "lead": "Tempel URL panjang untuk mendapat tautan pendek dan kode QR seketika.",
+    "url_label": "URL yang akan dipendekkan",
+    "url_placeholder": "https://example.com/jalur/yang/sangat/panjang...",
+    "shorten_btn": "Pendekkan URL",
+    "shortening": "Membuat...",
+    "result_title": "Tautan pendek Anda",
+    "result_placeholder": "Tautan pendek Anda akan muncul di sini.",
+    "copy": "Salin",
+    "copied": "Tersalin!",
+    "qr_title": "Kode QR",
+    "qr_download": "Unduh QR",
+    "qr_hint": "Pindai atau unduh kode QR untuk tautan pendek Anda.",
+    "clicks": "Klik",
+    "clicks_unit": "",
+    "privacy": "Gratis · Tanpa pendaftaran · Klik dihitung otomatis",
+    "retention": "Tautan pendek disimpan 1 tahun, lalu dihapus otomatis.",
+    "err_empty": "Masukkan URL.",
+    "err_invalid": "Masukkan URL yang valid (http:// atau https://).",
+    "err_failed": "URL tidak dapat dipendekkan. Silakan coba lagi."
+  }
+}

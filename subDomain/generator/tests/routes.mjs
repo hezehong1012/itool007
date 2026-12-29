@@ -129,10 +129,30 @@ for (const [host, path, expect] of [
   check(`301 ${host}${path}`, res.status === 301 && res.headers.get('Location') === expect, `got ${res.status} ${res.headers.get('Location')}`);
 }
 
-/* 4. 非核心语言隐私页 301 到英文 */
+/* 4. 隐私页只留英文：其余语言（含核心语言）与无语言入口一律 301 到 /en/privacy/ */
+for (const p of ['/random/de/privacy/', '/random/jp/privacy/', '/random/zh-tw/privacy/', '/random/privacy/', '/random/privacy']) {
+  const res = await call(SITES.number.host, p);
+  check(`privacy ${p} → /random/en/privacy/`, res.status === 301 && res.headers.get('Location') === '/random/en/privacy/', `got ${res.status} ${res.headers.get('Location')}`);
+}
 {
-  const res = await call(SITES.number.host, '/random/de/privacy/');
-  check('non-core privacy → /random/en/privacy/', res.status === 301 && res.headers.get('Location') === '/random/en/privacy/');
+  const res = await call(SITES.qrcode.host, '/jp/privacy/');
+  check('qrcode jp privacy → /en/privacy/', res.status === 301 && res.headers.get('Location') === '/en/privacy/');
+}
+
+/* 4b. 新增语言按地区标签落到同一语言目录 */
+for (const [tag, expect] of [
+  ['ur-PK,ur;q=0.9', '/random/ur/'],
+  ['bn-BD,bn;q=0.9', '/random/bn/'],
+  ['ru-RU,ru;q=0.9', '/random/ru/'],
+  ['am-ET,am;q=0.9', '/random/am/'],
+  ['fil-PH,fil;q=0.9', '/random/tl/'],
+  ['fa-IR,fa;q=0.9', '/random/fa/'],
+  ['tr-TR,tr;q=0.9', '/random/tr/'],
+  ['th-TH,th;q=0.9', '/random/th/'],
+  ['en-NG,en;q=0.9', '/random/en/']
+]) {
+  const res = await call(SITES.number.host, '/random/', { headers: { 'Accept-Language': tag } });
+  check(`Accept-Language ${tag} → ${expect}`, res.headers.get('Location') === expect, `got ${res.headers.get('Location')}`);
 }
 
 /* 5. 站点级文件 */

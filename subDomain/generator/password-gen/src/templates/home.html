@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{lang}}">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,9 +14,12 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{{site}}/">{{t.common.brand}}</a>
-    <nav class="langs" aria-label="Language">
-      {{langlinks}}
-    </nav>
+    <div class="header-right">
+      <div class="lang-wrap">
+        <button type="button" id="lang-toggle" class="icon-btn" aria-label="Language" title="Language" aria-expanded="false" aria-controls="lang-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/></svg></button>
+        <nav id="lang-menu" class="langs lang-menu" aria-label="Language" hidden>{{langlinks}}</nav>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -56,7 +59,7 @@
   <section class="card result">
     <div class="result-head">
       <h2>{{t.home.result}}</h2>
-      <span class="strength" id="strength" hidden></span>
+      <span class="strength" id="strength" hidden data-s1="{{t.home.strength_1}}" data-s2="{{t.home.strength_2}}" data-s3="{{t.home.strength_3}}" data-s4="{{t.home.strength_4}}"></span>
     </div>
     <div class="pw-list" id="pw-list"
          data-copy="{{t.home.copy}}"

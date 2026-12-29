@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Alle Tools",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "URL-Kürzer — Kostenlose Kurzlinks und QR-Codes",
+    "meta_desc": "Kürze lange URLs kostenlos. Erhalte sofort einen Kurzlink und QR-Code mit Klickzählung. Ohne Anmeldung.",
+    "h1": "URL-Kürzer",
+    "lead": "Füge eine lange URL ein und erhalte sofort einen Kurzlink und QR-Code.",
+    "url_label": "Zu kürzende URL",
+    "url_placeholder": "https://example.com/ein/sehr/langer/pfad...",
+    "shorten_btn": "URL kürzen",
+    "shortening": "Wird erzeugt...",
+    "result_title": "Dein Kurzlink",
+    "result_placeholder": "Dein Kurzlink erscheint hier.",
+    "copy": "Kopieren",
+    "copied": "Kopiert!",
+    "qr_title": "QR-Code",
+    "qr_download": "QR herunterladen",
+    "qr_hint": "Scanne oder lade den QR-Code für deinen Kurzlink herunter.",
+    "clicks": "Klicks",
+    "clicks_unit": "",
+    "privacy": "Kostenlos · Ohne Anmeldung · Klicks werden automatisch gezählt",
+    "retention": "Kurzlinks bleiben 1 Jahr erhalten und werden danach automatisch gelöscht.",
+    "err_empty": "Bitte gib eine URL ein.",
+    "err_invalid": "Bitte gib eine gültige URL ein (http:// oder https://).",
+    "err_failed": "Die URL konnte nicht gekürzt werden. Bitte erneut versuchen."
+  }
+}

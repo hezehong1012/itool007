@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "ሁሉም መሣሪያዎች",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "የURL አሳጣሪ — ነጻ አጭር አገናኞችና QR ኮድ",
+    "meta_desc": "ረዣዥም URL በነጻ ያሳጥሩ። ወዲያውኑ አጭር አገናኝና QR ኮድ ከጠቅታ ቆጠራ ጋር ያግኙ። ምዝገባ አያስፈልግም።",
+    "h1": "የURL አሳጣሪ",
+    "lead": "ረዣዥም URL ይለጥፉና ወዲያውኑ አጭር አገናኝና QR ኮድ ያግኙ።",
+    "url_label": "ለማሳጠር የሚያገለግል URL",
+    "url_placeholder": "https://example.com/በጣም/ረዥም/መንገድ...",
+    "shorten_btn": "URL አሳጥር",
+    "shortening": "በመፍጠር ላይ...",
+    "result_title": "የእርስዎ አጭር አገናኝ",
+    "result_placeholder": "አጭር አገናኝዎ እዚህ ይታያል።",
+    "copy": "ቅዳ",
+    "copied": "ተቀድቷል!",
+    "qr_title": "QR ኮድ",
+    "qr_download": "QR አውርድ",
+    "qr_hint": "የአጭር አገናኝዎን QR ኮድ ይቃኙ ወይም ያውርዱ።",
+    "clicks": "ጠቅታዎች",
+    "clicks_unit": "",
+    "privacy": "ነጻ · ምዝገባ የለም · ጠቅታዎች በራስ-ሰር ይቆጠራሉ",
+    "retention": "አጭር አገናኞች ለ1 ዓመት ይቀመጣሉ፤ ከዚያ በራስ-ሰር ይሰረዛሉ።",
+    "err_empty": "እባክዎ URL ያስገቡ።",
+    "err_invalid": "እባክዎ ትክክለኛ URL ያስገቡ (http:// ወይም https://)።",
+    "err_failed": "URL ማሳጠር አልተቻለም። እንደገና ይሞክሩ።"
+  }
+}

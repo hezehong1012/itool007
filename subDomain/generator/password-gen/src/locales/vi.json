@@ -1,0 +1,34 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Tất cả công cụ",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Tạo mật khẩu — Ngẫu nhiên và an toàn",
+    "meta_desc": "Tạo mật khẩu ngẫu nhiên mạnh ngay trong trình duyệt bằng tính ngẫu nhiên mã hóa. Đặt độ dài, loại ký tự và số lượng. Miễn phí, không đăng ký.",
+    "h1": "Tạo mật khẩu",
+    "lead": "Tạo ngay một mật khẩu mạnh và ngẫu nhiên, ngay trong trình duyệt của bạn.",
+    "length": "Độ dài",
+    "count": "Số lượng",
+    "uppercase": "Chữ hoa (A-Z)",
+    "lowercase": "Chữ thường (a-z)",
+    "numbers": "Số (0-9)",
+    "symbols": "Ký hiệu (!@#$ v.v.)",
+    "exclude_similar": "Loại bỏ ký tự dễ nhầm (0, O, 1, l)",
+    "generate": "Tạo mật khẩu",
+    "result": "Mật khẩu của bạn",
+    "no_result": "Nhấn Tạo để sinh mật khẩu.",
+    "copy": "Sao chép",
+    "copy_all": "Sao chép tất cả",
+    "copied": "Đã sao chép",
+    "copied_all": "Đã sao chép tất cả",
+    "strength": "Độ mạnh",
+    "strength_1": "Yếu",
+    "strength_2": "Trung bình",
+    "strength_3": "Mạnh",
+    "strength_4": "Rất mạnh",
+    "privacy_pill": "Tạo trong trình duyệt — không bao giờ gửi lên máy chủ",
+    "err_no_charset": "Chọn ít nhất một bộ ký tự."
+  }
+}

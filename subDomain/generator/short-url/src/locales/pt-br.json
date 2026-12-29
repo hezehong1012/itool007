@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Todas as ferramentas",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Encurtador de URL — Links curtos grátis e QR",
+    "meta_desc": "Encurte URLs longas de graça. Receba na hora um link curto e um QR code, com contagem de cliques. Sem cadastro.",
+    "h1": "Encurtador de URL",
+    "lead": "Cole uma URL longa para receber na hora um link curto e um QR code.",
+    "url_label": "URL para encurtar",
+    "url_placeholder": "https://example.com/um/caminho/muito/longo...",
+    "shorten_btn": "Encurtar URL",
+    "shortening": "Gerando...",
+    "result_title": "Seu link curto",
+    "result_placeholder": "Seu link curto aparecerá aqui.",
+    "copy": "Copiar",
+    "copied": "Copiado!",
+    "qr_title": "QR Code",
+    "qr_download": "Baixar QR",
+    "qr_hint": "Escaneie ou baixe o QR code do seu link curto.",
+    "clicks": "Cliques",
+    "clicks_unit": "",
+    "privacy": "Grátis · Sem cadastro · Os cliques são contados automaticamente",
+    "retention": "Os links curtos são mantidos por 1 ano e depois excluídos automaticamente.",
+    "err_empty": "Digite uma URL.",
+    "err_invalid": "Digite uma URL válida (http:// ou https://).",
+    "err_failed": "Não foi possível encurtar a URL. Tente novamente."
+  }
+}

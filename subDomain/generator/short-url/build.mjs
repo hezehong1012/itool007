@@ -6,7 +6,7 @@
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  SITES, localesFor, absUrl, pathFor, hreflangBlock, langLinks,
+  SITES, localesFor, localesWithPack, absUrl, pathFor, hreflangBlock, langLinks,
   finalizePage, writeFile, outDir, copyDir, renderTemplate, localeMap,
   readJson, readText, writeSiteFiles, BRAND
 } from '../lib/site.mjs';
@@ -16,7 +16,7 @@ const site = SITES.short;
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const OUT = outDir(site);
-const LOCALES = localesFor(site);
+const LOCALES = localesWithPack(site, join(SRC, 'locales'));
 const BASE = site.base;
 
 function jsonLd(t, loc) {
@@ -49,10 +49,11 @@ export function build() {
       canonical: absUrl(site, loc),
       langlinks: langLinks(site, loc.code),
       lang: loc.htmlLang,
+      dir: loc.rtl ? 'rtl' : 'ltr',
       base: BASE,
       site: `https://${site.host}`,
       home: pathFor(site, loc),
-      privacy: pathFor(site, loc, 'privacy'),
+      privacy: `${BASE}/en/privacy/`,
       jsonld: jsonLd(t, loc),
       json_shortening: jsonStr(t.home.shortening),
       json_copied: jsonStr(t.home.copied),
@@ -65,6 +66,8 @@ export function build() {
     const page = join(OUT, loc.code, 'index.html');
     writeFile(page, finalizePage(html, { site, loc, page: 'home' }));
     pages.push(page);
+
+    if (loc.code !== 'en') continue;
 
     const priv = privacyPageHtml({
       brand: BRAND,

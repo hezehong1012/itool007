@@ -137,3 +137,21 @@
   /* 生成ボタンのラベルを復元するため、初期値を控えておく */
   btn.setAttribute('data-label', btn.textContent);
 })();
+
+/* 语言菜单：右上角地球按钮 + 下拉，与 qrcode 站同一套交互（20 语言时不占首屏） */
+(function () {
+  var toggle = document.getElementById('lang-toggle');
+  var menu = document.getElementById('lang-menu');
+  if (!toggle || !menu) return;
+  function close() { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.hidden;
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.lang-wrap')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();

@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "Tous les outils",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Raccourcisseur d'URL — Liens courts gratuits et QR",
+    "meta_desc": "Raccourcissez vos longues URL gratuitement. Obtenez un lien court et un QR code instantanément, avec suivi des clics. Sans inscription.",
+    "h1": "Raccourcisseur d'URL",
+    "lead": "Collez une longue URL pour obtenir aussitôt un lien court et un QR code.",
+    "url_label": "URL à raccourcir",
+    "url_placeholder": "https://example.com/un/chemin/tres/long...",
+    "shorten_btn": "Raccourcir l'URL",
+    "shortening": "Génération...",
+    "result_title": "Votre lien court",
+    "result_placeholder": "Votre lien court apparaîtra ici.",
+    "copy": "Copier",
+    "copied": "Copié !",
+    "qr_title": "QR code",
+    "qr_download": "Télécharger le QR",
+    "qr_hint": "Scannez ou téléchargez le QR code de votre lien court.",
+    "clicks": "Clics",
+    "clicks_unit": "",
+    "privacy": "Gratuit · Sans inscription · Les clics sont comptés automatiquement",
+    "retention": "Les liens courts sont conservés 1 an, puis supprimés automatiquement.",
+    "err_empty": "Veuillez saisir une URL.",
+    "err_invalid": "Saisissez une URL valide (http:// ou https://).",
+    "err_failed": "Impossible de raccourcir l'URL. Réessayez."
+  }
+}

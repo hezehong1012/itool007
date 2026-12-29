@@ -11,37 +11,23 @@
    * 退化成端内替换（同一语言出现两套渲染），或跳到不存在的目录 */
   var CORE = {
     ja: '/jp', en: '/en', 'zh-cn': '/zh-cn', 'zh-tw': '/zh-tw',
-    de: '/de', es: '/es', fr: '/fr', hi: '/hi', id: '/id',
-    'pt-br': '/pt-br', ar: '/ar', vi: '/vi'
+    hi: '/hi', id: '/id', ur: '/ur', 'pt-br': '/pt-br', bn: '/bn', ru: '/ru',
+    am: '/am', es: '/es', tl: '/tl', ar: '/ar', vi: '/vi', fa: '/fa',
+    tr: '/tr', de: '/de', th: '/th', fr: '/fr'
   };
   /* 所有已生成的语言目录：切语言时用来剥离当前语言前缀 */
-  var LANG_DIRS = ['/jp', '/en', '/zh-cn', '/zh-tw', '/de', '/es', '/fr', '/hi', '/id', '/pt-br', '/ar', '/vi'];
+  var LANG_DIRS = ['/jp', '/en', '/zh-cn', '/zh-tw', '/hi', '/id', '/ur', '/pt-br', '/bn', '/ru', '/am', '/es', '/tl', '/ar', '/vi', '/fa', '/tr', '/de', '/th', '/fr'];
   var STORE_KEY = 'ransu_locale';
   var DATA_URL = BASE + '/translations.json';
 
-  /* [code, native name] — コア言語＋主要言語（Google Translate 互換コード） */
+  /* [code, native name] — 与 site.config.mjs 的 LOCALES 一一对应、同序；
+   * 只列本 Worker 真实存在的 20 个语言目录，风格与 qrcode 站的菜单一致（只用原生语名） */
   var LANGS = [
-    ['ja', '日本語', 1], ['en', 'English', 1], ['zh-cn', '简体中文', 1], ['zh-tw', '繁體中文', 1],
-    ['af', 'Afrikaans'], ['sq', 'Shqip'], ['am', 'አማርኛ'], ['ar', 'العربية'], ['hy', 'հայերեն'],
-    ['az', 'azərbaycan'], ['eu', 'euskara'], ['be', 'беларуская'], ['bn', 'বাংলা'], ['bs', 'bosanski'],
-    ['bg', 'български'], ['my', 'မြန်မာ'], ['ca', 'català'], ['ceb', 'Cebuano'], ['ny', 'Chichewa'],
-    ['cs', 'čeština'], ['da', 'dansk'], ['de', 'Deutsch'], ['el', 'Ελληνικά'], ['eo', 'Esperanto'],
-    ['es', 'español'], ['et', 'eesti'], ['tl', 'Filipino'], ['fi', 'suomi'], ['fr', 'français'],
-    ['gl', 'galego'], ['ka', 'ქართული'], ['gu', 'ગુજરાતી'], ['ht', 'Kreyòl ayisyen'], ['ha', 'Hausa'],
-    ['haw', 'ʻŌlelo Hawaiʻi'], ['he', 'עברית'], ['hi', 'हिन्दी'], ['hmn', 'Hmong'], ['hr', 'hrvatski'],
-    ['hu', 'magyar'], ['is', 'íslenska'], ['ig', 'Igbo'], ['id', 'Bahasa Indonesia'], ['ga', 'Gaeilge'],
-    ['it', 'italiano'], ['jv', 'Basa Jawa'], ['kn', 'ಕನ್ನಡ'], ['kk', 'қазақша'], ['km', 'ខ្មែរ'],
-    ['rw', 'Kinyarwanda'], ['ko', '한국어'], ['ku', 'Kurdî'], ['ky', 'кыргызча'], ['lo', 'ລາວ'],
-    ['la', 'Latina'], ['lv', 'latviešu'], ['lt', 'lietuvių'], ['lb', 'Lëtzebuergesch'], ['mk', 'македонски'],
-    ['mg', 'Malagasy'], ['ms', 'Bahasa Melayu'], ['ml', 'മലയാളം'], ['mt', 'Malti'], ['mi', 'te reo Māori'],
-    ['mr', 'मराठी'], ['mn', 'монгол'], ['ne', 'नेपाली'], ['no', 'norsk'], ['or', 'ଓଡ଼ିଆ'], ['ps', 'پښتو'],
-    ['fa', 'فارسی'], ['pl', 'polski'], ['pt-br', 'Português (Brasil)'], ['pt', 'português'], ['pa', 'ਪੰਜਾਬੀ'], ['ro', 'română'], ['ru', 'русский'],
-    ['sm', 'gagana Samoa'], ['sr', 'српски'], ['st', 'Sesotho'], ['sn', 'chiShona'], ['sd', 'سنڌي'],
-    ['si', 'සිංහල'], ['sk', 'slovenčina'], ['sl', 'slovenščina'], ['so', 'Soomaali'], ['su', 'Basa Sunda'],
-    ['sw', 'Kiswahili'], ['sv', 'svenska'], ['tg', 'тоҷикӣ'], ['ta', 'தமிழ்'], ['tt', 'татарча'],
-    ['te', 'తెలుగు'], ['th', 'ไทย'], ['tr', 'Türkçe'], ['uk', 'українська'], ['ur', 'اردو'], ['ug', 'ئۇيغۇرچە'],
-    ['uz', 'oʻzbekcha'], ['vi', 'Tiếng Việt'], ['cy', 'Cymraeg'], ['xh', 'isiXhosa'], ['yi', 'ייִדיש'],
-    ['yo', 'Yorùbá'], ['yue', '粵語'], ['zu', 'isiZulu']
+    ['ja', '日本語'], ['en', 'English'], ['zh-cn', '简体中文'], ['zh-tw', '繁體中文'],
+    ['hi', 'हिन्दी'], ['id', 'Bahasa Indonesia'], ['ur', 'اردو'], ['pt-br', 'Português'],
+    ['bn', 'বাংলা'], ['ru', 'Русский'], ['am', 'አማርኛ'], ['es', 'Español'],
+    ['tl', 'Tagalog'], ['ar', 'العربية'], ['vi', 'Tiếng Việt'], ['fa', 'فارسی'],
+    ['tr', 'Türkçe'], ['de', 'Deutsch'], ['th', 'ไทย'], ['fr', 'Français']
   ];
 
   var dict = window.__LOCALE__ || {};
