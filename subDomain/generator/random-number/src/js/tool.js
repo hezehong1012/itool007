@@ -37,6 +37,40 @@
     return true;
   }
   function roundDec(v, d) { var f = Math.pow(10, d); return Math.round(v * f) / f; }
+
+  /* ---------- 表示用の地域フォーマット ----------
+     千分位・小数点は言語（市場）ごとに違う：de/es/pt-br は 1.234,56、
+     hi/bn/ur は 2,2,3 の lakh/crore 区切り。表示だけに適用し、
+     コピー・CSV/Excel 書き出しは元の数値のまま（区切り記号で列が壊れないように）。 */
+  var REGION = (function () {
+    var d = document.documentElement.dataset || {};
+    return { group: d.group || '3', thou: d.thou || ',', dec: d.dec || '.' };
+  })();
+
+  function groupDigits(intStr) {
+    var s = String(intStr);
+    if (!/^\d+$/.test(s) || s.length <= 3) return s;
+    if (REGION.group === 'indian') {
+      var last3 = s.slice(-3), rest = s.slice(0, -3), parts = [];
+      while (rest.length > 2) { parts.unshift(rest.slice(-2)); rest = rest.slice(0, -2); }
+      if (rest) parts.unshift(rest);
+      return parts.join(REGION.thou) + REGION.thou + last3;
+    }
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, REGION.thou);
+  }
+
+  function displayNum(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return s;
+    var neg = s.charAt(0) === '-';
+    var body = neg ? s.slice(1) : s;
+    var dot = body.indexOf('.');
+    var intPart = dot === -1 ? body : body.slice(0, dot);
+    var frac = dot === -1 ? '' : body.slice(dot + 1);
+    var out = groupDigits(intPart);
+    if (dot !== -1) out += REGION.dec + frac;
+    return (neg ? '-' : '') + out;
+  }
   /* 10進以外の表記に変換（16進のみ 0x を付ける） */
   function toBase(v, base) {
     if (base === 10) return String(v);
@@ -413,7 +447,7 @@
 
     /* 10000件でも固まらないよう、描画は上位数百件まで（コピー・書き出しは全件） */
     var parts = [];
-    for (var i = 0; i < shown; i++) parts.push('<div class="num-line">' + esc(list[i]) + '</div>');
+    for (var i = 0; i < shown; i++) parts.push('<div class="num-line">' + esc(displayNum(list[i])) + '</div>');
     if (total > shown) {
       parts.push('<p class="truncated">' +
         T('home.truncated').replace('{shown}', shown).replace('{total}', total) + '</p>');

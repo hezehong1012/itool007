@@ -10,6 +10,7 @@ import {
   readJson, readText, writeSiteFiles, relatedAnchors, BRAND
 } from '../lib/site.mjs';
 import { PRIVACY_TEXT, SITE_DATA_NOTE, privacyPageHtml } from '../lib/privacy.mjs';
+import { regionAttrs } from '../lib/regional.mjs';
 
 const site = SITES.number;
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -70,10 +71,14 @@ export function build() {
     const t = readJson(join(SRC, 'locales', `${loc.file}.json`));
     /* 隐私页只保留英文；其他语言的页脚一律指向 /en/privacy/（由 Worker 301 兜底） */
     const privacyPath = `${BASE}/en/privacy/`;
+    const region = regionAttrs(loc.code);
     const common = {
       ...localeMap(t),
       lang: loc.htmlLang,
       dir: loc.rtl ? 'rtl' : 'ltr',
+      regionGroup: region.group,
+      regionThou: region.thou,
+      regionDec: region.dec,
       base: BASE,
       site: `https://${site.host}`,
       home: pathFor(site, loc),

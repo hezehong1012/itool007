@@ -5,6 +5,16 @@
   let currentSvg = '';
   let hasGenerated = false;
 
+  /* 地区规则由构建注入在 <html data-*> 上：国际区号、本地号码位数范围、示例。
+     目的是让每个语言版本的 tel/SMS/WhatsApp 行为按当地号码规则走，
+     而不是所有语言都用同一套 +81/+86/+1 兜底。 */
+  const REGION = (() => {
+    const d = document.documentElement.dataset || {};
+    const min = Number(d.phoneMin) || 5;
+    const max = Number(d.phoneMax) || 15;
+    return { dial: d.dial || '', min, max, example: d.phoneExample || '' };
+  })();
+
   const value = id => ($('#' + id)?.value || '').trim();
   const checked = id => !!$('#' + id)?.checked;
   const setError = message => {
@@ -28,6 +38,19 @@
     if (phone.startsWith('+')) return phone.slice(1);
     phone = phone.replace(/^0+/, '');
     return (code + phone).replace(/\D/g, '');
+  }
+
+  /* 本地号码（不含国际区号）位数校验：按该语言的号码规则判断，
+     而不是所有地区统一 >= 5 位。宽松到不会误伤，紧到能挡住瞎填。
+     位数按用户原样输入的数字计（含国内长途前缀 0），所以 jp 手机 11 位、
+     东京固话 10 位都在 10–11 区间内。 */
+  function nationalDigits(phoneId) {
+    return value(phoneId).replace(/\D/g, '').length;
+  }
+
+  function validNational(phoneId) {
+    const n = nationalDigits(phoneId);
+    return n >= Math.max(5, REGION.min) && n <= REGION.max;
   }
 
   function normalizeUrl(raw) {
@@ -79,19 +102,19 @@
 
     if (type === 'call') {
       const phone = fullPhone('call-code', 'call-phone');
-      if (phone.length < 5) return { error: i18n.errPhone, field: 'call-phone' };
+      if (!validNational('call-phone')) return { error: i18n.errPhone, field: 'call-phone' };
       return { value: 'tel:+' + phone };
     }
 
     if (type === 'sms') {
       const phone = fullPhone('sms-code', 'sms-phone');
-      if (phone.length < 5) return { error: i18n.errPhone, field: 'sms-phone' };
+      if (!validNational('sms-phone')) return { error: i18n.errPhone, field: 'sms-phone' };
       return { value: 'SMSTO:+' + phone + ':' + value('sms-message') };
     }
 
     if (type === 'whatsapp') {
       const phone = fullPhone('whatsapp-code', 'whatsapp-phone');
-      if (phone.length < 5) return { error: i18n.errPhone, field: 'whatsapp-phone' };
+      if (!validNational('whatsapp-phone')) return { error: i18n.errPhone, field: 'whatsapp-phone' };
       const message = value('whatsapp-message');
       return { value: 'https://wa.me/' + phone + (message ? '?text=' + encodeURIComponent(message) : '') };
     }
@@ -301,7 +324,33 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLangMenu(); });
   }
 
+  /* 默认国际区号与号码示例按页面语言（市场）来，不再用 +81/+86/+1 三档兜底 */
   const lang = document.documentElement.lang.toLowerCase();
-  const defaultCode = lang.startsWith('zh') ? '+86' : lang.startsWith('en') ? '+1' : '+81';
-  ['call-code', 'sms-code', 'whatsapp-code'].forEach(id => { $('#' + id).value = defaultCode; });
+  const fallbackCode = lang.startsWith('zh') ? '+86' : lang.startsWith('en') ? '+1' : '+81';
+  const defaultCode = REGION.dial ? '+' + REGION.dial : fallbackCode;
+  ['call-code', 'sms-code', 'whatsapp-code'].forEach(id => {
+    const sel = $('#' + id);
+    if (!sel) return;
+    /* 区号是写死选项的 <select>：本地区号不在列表里就补一项并置顶，
+       否则直接赋 value 会静默变成空字符串（曾导致 pt-br/de 等页区号为空）。 */
+    if (REGION.dial && sel.tagName === 'SELECT') {
+      let opt = Array.from(sel.options).find(o => o.value === defaultCode);
+      if (!opt) {
+        opt = document.createElement('option');
+        opt.value = defaultCode;
+        opt.textContent = defaultCode;
+        sel.insertBefore(opt, sel.firstChild);
+      } else if (sel.firstElementChild !== opt) {
+        sel.insertBefore(opt, sel.firstChild);
+      }
+      opt.selected = true;
+      sel.value = defaultCode;
+    } else {
+      sel.value = defaultCode;
+    }
+  });
+  ['call-phone', 'sms-phone', 'whatsapp-phone', 'vcard-phone'].forEach(id => {
+    const el = $('#' + id);
+    if (el && REGION.example) el.placeholder = REGION.example;
+  });
 })();

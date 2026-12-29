@@ -10,6 +10,7 @@ import {
   readJson, readText, writeSiteFiles, relatedAnchors, BRAND
 } from '../lib/site.mjs';
 import { PRIVACY_TEXT, SITE_DATA_NOTE, privacyPageHtml } from '../lib/privacy.mjs';
+import { regionAttrs } from '../lib/regional.mjs';
 
 const site = SITES.qrcode;
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -51,6 +52,7 @@ export function build() {
 
   for (const loc of LOCALES) {
     const t = readJson(join(SRC, 'locales', `${loc.file}.json`));
+    const region = regionAttrs(loc.code);
     const body = bodyTpl.replace(/\{\{t\.([\w.]+)\}\}/g, (_, k) => (t.labels[k] == null ? '' : t.labels[k]));
     const libs = (cfg.libraries || []).map((x) => `<script src="${BASE}/vendor/${x}"></script>`).join('\n');
 
@@ -60,6 +62,13 @@ export function build() {
       langlinks: langLinks(site, loc.code),
       lang: loc.htmlLang,
       dir: loc.rtl ? 'rtl' : 'ltr',
+      regionGroup: region.group,
+      regionThou: region.thou,
+      regionDec: region.dec,
+      regionDial: region.dial,
+      regionPhoneMin: region.phoneMin,
+      regionPhoneMax: region.phoneMax,
+      regionPhoneExample: region.phoneExample,
       base: BASE,
       site: `https://${site.host}`,
       canonical: absUrl(site, loc),
