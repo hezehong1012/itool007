@@ -1,0 +1,10 @@
+{
+  "name": "tools007-qr-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/smoke.mjs",
+    "deploy": "node build.mjs && wrangler deploy"
+  }
+}

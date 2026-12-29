@@ -1,0 +1,13 @@
+{
+  "name": "itool007-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "itool007.com 生成类工具站（number / qrcode / password / short）— Cloudflare Worker itool007.generator",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node tests/seo-check.mjs",
+    "dev": "wrangler dev",
+    "deploy": "node build.mjs && node tests/seo-check.mjs && wrangler deploy"
+  }
+}

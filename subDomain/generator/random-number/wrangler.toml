@@ -1,0 +1,28 @@
+# tools007 — Cloudflare Worker（静的アセット + API）
+# 配置先: https://tools007.com/random-number/
+# デプロイ: node build.mjs && npx wrangler deploy
+name = "tools007"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+
+# ゾーン全体をこの Worker が受ける（ルートはツール一覧ハブ）
+# ※ TOML の都合上、テーブル（[assets]）より前に置くこと
+routes = [
+  { pattern = "tools007.com/*", zone_name = "tools007.com" }
+]
+
+# dist をそのまま公開。URL パス = dist 内パス（例: /random-number/css/style.css）
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+run_worker_first = true
+
+# LLM 用 API キーはコードに書かない（账号级 Secret / Secrets Store で一元管理）。
+# 本番: 账号 store の LLM_TOOLS007_KEY を下記 binding で参照（worker 個別 secret は不要）
+# ローカル: .dev.vars に LLM_TOOLS007_KEY=... を置く（.gitignore 済み）
+[[secrets_store_secrets]]
+binding = "LLM_TOOLS007_KEY"
+store_id = "0456e5879a04444f928a48dcaed78ce6"
+secret_name = "LLM_TOOLS007_KEY"

@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "All tools",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "URL Shortener — Free, Instant Short Links & QR Code | tools007",
+    "meta_desc": "Shorten long URLs for free. Get a short link and QR code instantly, with click tracking. No signup required.",
+    "h1": "URL Shortener",
+    "lead": "Paste a long URL to get a short link and QR code instantly.",
+    "url_label": "URL to shorten",
+    "url_placeholder": "https://example.com/a/very/long/path...",
+    "shorten_btn": "Shorten URL",
+    "shortening": "Generating...",
+    "result_title": "Your short link",
+    "result_placeholder": "Your short link will appear here.",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "qr_title": "QR Code",
+    "qr_download": "Download QR",
+    "qr_hint": "Scan or download the QR code for your short link.",
+    "clicks": "Clicks",
+    "clicks_unit": "",
+    "privacy": "Free · No signup · Clicks are counted automatically",
+    "retention": "Short links are kept for 1 year. After that they are deleted automatically.",
+    "err_empty": "Please enter a URL.",
+    "err_invalid": "Please enter a valid URL (http:// or https://).",
+    "err_failed": "Could not shorten the URL. Please try again."
+  }
+}

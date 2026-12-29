@@ -1,0 +1,46 @@
+# itool007.generator — generator 目录下所有主题子域名，共用一个 Worker
+#
+# 域名 / 路径规则见 site.config.mjs：
+#   number.itool007.com/random/{lang}/    随机数
+#   qrcode.itool007.com/{lang}/           二维码
+#   password.itool007.com/{lang}/         密码
+#   short.itool007.com/{lang}/            短链工具页
+#   s.itool007.com/{code}                 短链跳转（noindex）
+#
+# 构建：node build.mjs    部署：npx wrangler deploy
+
+# 命名规则：{域名}.{sub目录} = itool007.generator，但 Cloudflare 的 Worker 名只允许
+# 小写字母/数字/短横线，所以落成 itool007-generator（点换成短横线，一一对应）。
+name = "itool007-generator"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = false
+
+# 只接管这些子域名；apex itool007.com 留给站点总览（后续单独规划）
+routes = [
+  { pattern = "number.itool007.com/*", zone_name = "itool007.com" },
+  { pattern = "qrcode.itool007.com/*", zone_name = "itool007.com" },
+  { pattern = "password.itool007.com/*", zone_name = "itool007.com" },
+  { pattern = "short.itool007.com/*", zone_name = "itool007.com" },
+  { pattern = "s.itool007.com/*", zone_name = "itool007.com" }
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# 路径与 dist 一一对应，由 worker 显式补 index.html，不交给平台做隐式跳转
+html_handling = "none"
+not_found_handling = "none"
+run_worker_first = true
+
+# 短链数据（新站独立命名空间，不与 tools007 混用）
+[[kv_namespaces]]
+binding = "LINKS"
+id = "670ea45eced14101a0bae5e52d15c260"
+
+# AI 生成用的 key：账号级 Secrets Store（与旧站共用同一把网关 key，值不落地到代码）
+# 本地开发用 .dev.vars 写 LLM_KEY=... 即可
+[[secrets_store_secrets]]
+binding = "LLM_KEY"
+store_id = "0456e5879a04444f928a48dcaed78ce6"
+secret_name = "LLM_TOOLS007_KEY"

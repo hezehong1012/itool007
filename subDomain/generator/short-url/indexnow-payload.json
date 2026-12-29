@@ -1,0 +1,12 @@
+{
+  "host": "tools007.com",
+  "key": "e0c60f22af654bd083544491519e71db",
+  "keyLocation": "https://tools007.com/e0c60f22af654bd083544491519e71db.txt",
+  "urlList": [
+    "https://tools007.com/short-url/",
+    "https://tools007.com/short-url/en/",
+    "https://tools007.com/short-url/zh-cn/",
+    "https://tools007.com/short-url/zh-tw/",
+    "https://tools007.com/short-url/sitemap.xml"
+  ]
+}

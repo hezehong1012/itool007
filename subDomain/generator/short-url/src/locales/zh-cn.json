@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "全部工具",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "短链接生成器｜免费缩短网址并生成二维码【tools007】",
+    "meta_desc": "免费缩短长网址，即时生成短链接和二维码，并统计点击次数。无需注册，打开即用。",
+    "h1": "短链接生成器",
+    "lead": "粘贴长网址，即可快速生成短链接和二维码。",
+    "url_label": "要缩短的网址",
+    "url_placeholder": "https://example.com/一个很长的路径...",
+    "shorten_btn": "生成短链",
+    "shortening": "生成中...",
+    "result_title": "你的短链接",
+    "result_placeholder": "生成的短链接会显示在这里。",
+    "copy": "复制",
+    "copied": "已复制",
+    "qr_title": "二维码",
+    "qr_download": "下载二维码",
+    "qr_hint": "扫描或下载短链接对应的二维码。",
+    "clicks": "点击次数",
+    "clicks_unit": "次",
+    "privacy": "免费 · 无需注册 · 自动统计点击次数",
+    "retention": "短链接保留时间为 1 年，到期后自动删除。",
+    "err_empty": "请输入网址。",
+    "err_invalid": "请输入有效的网址（http:// 或 https://）。",
+    "err_failed": "生成失败，请重试。"
+  }
+}

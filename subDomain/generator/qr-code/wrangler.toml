@@ -1,0 +1,13 @@
+name = "tools007-qr-code"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+routes = [
+  { pattern = "tools007.com/qr-code", zone_name = "tools007.com" },
+  { pattern = "tools007.com/qr-code/*", zone_name = "tools007.com" }
+]
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+run_worker_first = true

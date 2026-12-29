@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "ツール一覧",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "URL短縮ツール｜長いURLを無料で短く【tools007】",
+    "meta_desc": "長いURLを無料で短縮。短縮URLとQRコードを即座に生成、クリック数も確認できます。登録不要・Browser内で完結。",
+    "h1": "URL短縮ツール",
+    "lead": "長いURLを貼り付けるだけで、短いURLとQRコードをすぐに作れます。",
+    "url_label": "短縮したいURL",
+    "url_placeholder": "https://example.com/とても長いパス...",
+    "shorten_btn": "短縮する",
+    "shortening": "生成中...",
+    "result_title": "短縮URL",
+    "result_placeholder": "ここに短縮URLが表示されます。",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "qr_title": "QRコード",
+    "qr_download": "QRを保存",
+    "qr_hint": "短縮URLをQRコードに変換します。",
+    "clicks": "クリック数",
+    "clicks_unit": "回",
+    "privacy": "無料・登録不要・クリック数は自動で記録されます",
+    "retention": "短縮URLの保存期間は1年間です。期限を過ぎた短縮URLは自動的に削除されます。",
+    "err_empty": "URLを入力してください。",
+    "err_invalid": "有効なURL（http:// または https://）を入力してください。",
+    "err_failed": "短縮できませんでした。もう一度お試しください。"
+  }
+}

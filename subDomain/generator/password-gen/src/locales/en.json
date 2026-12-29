@@ -1,0 +1,34 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "All tools",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "Password Generator — Secure Random Password, No Signup | tools007",
+    "meta_desc": "Create strong random passwords in your browser with cryptographic randomness. Set length, character types and batch size. Free, no signup, nothing uploaded.",
+    "h1": "Password Generator",
+    "lead": "Create a strong, random password instantly — right in your browser.",
+    "length": "Length",
+    "count": "Count",
+    "uppercase": "Uppercase (A-Z)",
+    "lowercase": "Lowercase (a-z)",
+    "numbers": "Numbers (0-9)",
+    "symbols": "Symbols (!@#$ etc.)",
+    "exclude_similar": "Exclude similar characters (0, O, 1, l)",
+    "generate": "Generate password",
+    "result": "Your password",
+    "no_result": "Press Generate to create a password.",
+    "copy": "Copy",
+    "copy_all": "Copy all",
+    "copied": "Copied",
+    "copied_all": "All copied",
+    "strength": "Strength",
+    "strength_1": "Weak",
+    "strength_2": "Fair",
+    "strength_3": "Strong",
+    "strength_4": "Very strong",
+    "privacy_pill": "Generated in your browser — never sent to a server",
+    "err_no_charset": "Select at least one character set."
+  }
+}

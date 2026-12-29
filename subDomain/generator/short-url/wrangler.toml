@@ -1,0 +1,27 @@
+# tools007 — short-url（静的アセット + 短縮 API + リダイレクト）
+# 配置先: https://tools007.com/short-url/
+# 短縮URL: https://tools007.com/s/<code>
+# デプロイ: node build.mjs && npx wrangler deploy
+name = "tools007-short-url"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+
+# より具体的なパスほど優先される（既存の tools007.com/* Worker より優先）
+# ※ TOML の都合上、テーブル（[assets] / [[kv_namespaces]]）より前に置くこと
+routes = [
+  { pattern = "tools007.com/short-url", zone_name = "tools007.com" },
+  { pattern = "tools007.com/short-url/*", zone_name = "tools007.com" },
+  { pattern = "tools007.com/s/*", zone_name = "tools007.com" }
+]
+
+# 短碼 → 元URL / クリック数のマッピング
+[[kv_namespaces]]
+binding = "LINKS"
+id = "45cc38b0c0aa43078f725a242baec72e"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+run_worker_first = true

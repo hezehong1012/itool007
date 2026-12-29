@@ -1,0 +1,577 @@
+{
+  "slug": "qr-code",
+  "category": "URL / Network",
+  "type": "qr-code",
+  "body": "<section class=\"card\"><div class=\"field\"><label for=\"qr-text\">{{t.url}}</label><textarea id=\"qr-text\" placeholder=\"\" spellcheck=\"false\"></textarea></div><div class=\"field\"><label for=\"qr-size\">{{t.size}}</label><input id=\"qr-size\" type=\"number\" value=\"320\" min=\"64\" max=\"2048\" step=\"32\"></div><div class=\"field\"><label for=\"qr-level\">{{t.options}}</label><select id=\"qr-level\"><option value=\"L\">L</option><option value=\"M\" selected>M</option><option value=\"Q\">Q</option><option value=\"H\">H</option></select></div><div class=\"field\"><label for=\"qr-color\">{{t.baseColor}}</label><input id=\"qr-color\" type=\"color\" value=\"#000000\" ></div><div class=\"field\"><label for=\"qr-bg\">{{t.baseColor}}</label><input id=\"qr-bg\" type=\"color\" value=\"#ffffff\"></div><div class=\"actions\"><button type=\"button\" id=\"qr-generate\" class=\"primary\">{{t.generate}}</button></div><p class=\"err\" id=\"err\" hidden></p></section><section class=\"card result center\"><div id=\"qr\" class=\"qr\"></div><div class=\"actions\"><button type=\"button\" id=\"png\" class=\"ghost\" disabled>PNG</button><button type=\"button\" id=\"svg\" class=\"ghost\" disabled>SVG</button></div></section>",
+  "related": [
+    "short-url",
+    "url-encode-decode",
+    "color-code",
+    "privacy"
+  ],
+  "targets": {
+    "privacy": {
+      "name": {
+        "ja": "プライバシーポリシー",
+        "en": "Privacy Policy",
+        "zh-cn": "隐私政策",
+        "zh-tw": "隱私權政策"
+      },
+      "desc": {
+        "ja": "",
+        "en": "",
+        "zh-cn": "",
+        "zh-tw": ""
+      }
+    },
+    "qr-code": {
+      "name": {
+        "ja": "QRコード作成ツール｜URL・Wi-Fi・連絡先対応",
+        "en": "Free QR Code Generator — Link, Wi-Fi & Contact",
+        "zh-cn": "免费二维码生成器｜网址、Wi-Fi 与名片",
+        "zh-tw": "免費 QR Code 產生器｜網址、Wi-Fi 與名片"
+      },
+      "desc": {
+        "ja": "URL、テキスト、メール、電話、SMS、vCard、WhatsApp、Wi-Fi用QRコードを無料作成。PNG/SVG対応。",
+        "en": "Create QR codes for links, text, email, phone, SMS, vCards, WhatsApp and Wi-Fi. Export PNG or SVG.",
+        "zh-cn": "免费生成网址、文本、邮件、电话、短信、名片、WhatsApp 和 Wi-Fi 二维码，支持 PNG/SVG。",
+        "zh-tw": "免費產生網址、文字、郵件、電話、簡訊、名片、WhatsApp 與 Wi-Fi QR Code，支援 PNG/SVG。"
+      }
+    },
+    "url-encode-decode": {
+      "name": {
+        "ja": "URLエンコード・デコードツール",
+        "en": "URL Encode / Decode — UTF-8 Online",
+        "zh-cn": "URL 编码 / 解码工具｜UTF-8 在线转换",
+        "zh-tw": "URL 編碼 / 解碼工具｜UTF-8 線上轉換"
+      },
+      "desc": {
+        "ja": "URLエンコードとデコードを同じ画面で実行。UTF-8の%XX変換、結果コピーに対応。",
+        "en": "Encode and decode URLs instantly with UTF-8 percent encoding. Copy results in one click.",
+        "zh-cn": "在同一页面完成 URL 编码与解码，支持 UTF-8 %XX 转换和一键复制。",
+        "zh-tw": "在同一頁面完成 URL 編碼與解碼，支援 UTF-8 %XX 轉換和一鍵複製。"
+      }
+    },
+    "ip-check": {
+      "name": {
+        "ja": "IPアドレス確認ツール",
+        "en": "What Is My IP Address?",
+        "zh-cn": "我的 IP 地址查询｜公网 IP 与归属地",
+        "zh-tw": "我的 IP 位址查詢｜公網 IP 與歸屬地"
+      },
+      "desc": {
+        "ja": "あなたの公網IPアドレス、国・地域、ISP、ブラウザ情報を確認できます。",
+        "en": "Check your public IP address, location, ISP and browser details.",
+        "zh-cn": "查看公网 IP、国家/地区、运营商和浏览器信息。",
+        "zh-tw": "查看公網 IP、國家/地區、電信業者和瀏覽器資訊。"
+      }
+    },
+    "speed-test": {
+      "name": {
+        "ja": "ネット速度測定ツール",
+        "en": "Internet Speed Test — Download, Upload & Ping",
+        "zh-cn": "网速测试｜下载上传与延迟测量",
+        "zh-tw": "網速測試｜下載上傳與延遲測量"
+      },
+      "desc": {
+        "ja": "ダウンロード・アップロード速度とpingをブラウザで測定。結果を共有できます。",
+        "en": "Measure download speed, upload speed and ping in your browser.",
+        "zh-cn": "在浏览器中测试下载速度、上传速度和网络延迟。",
+        "zh-tw": "在瀏覽器中測試下載速度、上傳速度和網路延遲。"
+      }
+    },
+    "user-agent": {
+      "name": {
+        "ja": "ユーザーエージェント確認ツール",
+        "en": "User Agent Checker — Browser & Device Info",
+        "zh-cn": "UA 检测｜浏览器与设备信息查询",
+        "zh-tw": "UA 檢測｜瀏覽器與裝置資訊查詢"
+      },
+      "desc": {
+        "ja": "現在のブラウザのUser-AgentからOS・ブラウザ・デバイス・Bot判定を表示。",
+        "en": "Inspect your User-Agent to see browser, OS, device type and bot status.",
+        "zh-cn": "解析当前浏览器 User-Agent，查看系统、浏览器、设备和爬虫标记。",
+        "zh-tw": "解析目前瀏覽器 User-Agent，查看系統、瀏覽器、裝置和爬蟲標記。"
+      }
+    },
+    "proxy-check": {
+      "name": {
+        "ja": "プロキシ・VPN検出ツール",
+        "en": "Proxy / VPN Detection Check",
+        "zh-cn": "代理 / VPN 检测｜出口 IP 检查",
+        "zh-tw": "代理 / VPN 檢測｜出口 IP 檢查"
+      },
+      "desc": {
+        "ja": "プロキシ・VPNの利用傾向と出口IPを確認。結果は推定であり、完全な検出ではありません。",
+        "en": "Check proxy/VPN indicators and your exit IP. Results are heuristic, not definitive.",
+        "zh-cn": "检查出口 IP 与代理/VPN 使用迹象，结果仅供参考。",
+        "zh-tw": "檢查出口 IP 與代理/VPN 使用跡象，結果僅供參考。"
+      }
+    },
+    "char-count": {
+      "name": {
+        "ja": "文字数カウントツール",
+        "en": "Character Counter — Words, Lines & Bytes",
+        "zh-cn": "文字统计｜字符数、字数和字节数",
+        "zh-tw": "文字統計｜字元數、字數和位元組數"
+      },
+      "desc": {
+        "ja": "文字数・単語数・行数・バイト数をリアルタイム集計。SNSの文字数制限にも対応。",
+        "en": "Count characters, words, lines and bytes in real time, with social media limits.",
+        "zh-cn": "实时统计字符数、字数、行数和 UTF-8 字节数，并提示社交平台限制。",
+        "zh-tw": "即時統計字元數、字數、行數和 UTF-8 位元組數，並提示社交平台限制。"
+      }
+    },
+    "zenkaku-hankaku": {
+      "name": {
+        "ja": "全角半角変換ツール",
+        "en": "Full-width / Half-width Converter",
+        "zh-cn": "全角半角转换｜日文英数标点互转",
+        "zh-tw": "全形半形轉換｜日文英數標點互轉"
+      },
+      "desc": {
+        "ja": "英数字・記号・カナの全角と半角を一括変換。結果はそのままコピーできます。",
+        "en": "Convert ASCII, numbers, punctuation and kana between full-width and half-width.",
+        "zh-cn": "批量转换英、数、标点和假名的全角/半角，支持一键复制。",
+        "zh-tw": "批次轉換英、數、標點和假名的全形/半形，支援一鍵複製。"
+      }
+    },
+    "hiragana-katakana": {
+      "name": {
+        "ja": "ひらがなカタカナ変換ツール",
+        "en": "Hiragana / Katakana Converter",
+        "zh-cn": "平假名 / 片假名转换｜日语假名互转",
+        "zh-tw": "平假名 / 片假名轉換｜日文假名互轉"
+      },
+      "desc": {
+        "ja": "ひらがな・カタカナ・ローマ字・半角カナを相互変換。",
+        "en": "Convert between hiragana, katakana, romaji and half-width katakana.",
+        "zh-cn": "支持平假名、片假名、罗马字和半角片假名互转。",
+        "zh-tw": "支援平假名、片假名、羅馬字和半形片假名互轉。"
+      }
+    },
+    "text-case": {
+      "name": {
+        "ja": "大文字小文字変換ツール",
+        "en": "Case Converter — Upper, Lower & Title Case",
+        "zh-cn": "英文大小写转换｜首字母与交替大写",
+        "zh-tw": "英文大小寫轉換｜首字母與交替大寫"
+      },
+      "desc": {
+        "ja": "大文字・小文字・先頭大文字・交互大文字に一括変換。",
+        "en": "Convert text to uppercase, lowercase, title case or alternating case.",
+        "zh-cn": "一键转换为全部大写、小写、首字母大写或交替大小写。",
+        "zh-tw": "一鍵轉換為全部大寫、小寫、首字母大寫或交替大小寫。"
+      }
+    },
+    "proofreading": {
+      "name": {
+        "ja": "文章校正ツール",
+        "en": "Japanese Proofreading & Text Checker",
+        "zh-cn": "日语文章校对｜错字漏字与标点检查",
+        "zh-tw": "日文文章校對｜錯字漏字與標點檢查"
+      },
+      "desc": {
+        "ja": "文章の二重表現・誤字・不自然な空白・句読点をルールで検査します。",
+        "en": "Check Japanese text for common typos, duplicate expressions, spacing and punctuation.",
+        "zh-cn": "用本地规则检查日语常见错字、重复表达、空格和标点，不上传文本。",
+        "zh-tw": "用本機規則檢查日文常見錯字、重複表達、空格和標點，不上傳文字。"
+      }
+    },
+    "paraphrase": {
+      "name": {
+        "ja": "文章言い換えツール",
+        "en": "Japanese Paraphrasing Tool",
+        "zh-cn": "日语改写工具｜同义表达与语气调整",
+        "zh-tw": "日文改寫工具｜同義表達與語氣調整"
+      },
+      "desc": {
+        "ja": "話し言葉・硬い表現・冗長な表現をルールで言い換えます。ブラウザ内で処理します。",
+        "en": "Rewrite casual, stiff or wordy Japanese phrases with local rules.",
+        "zh-cn": "通过本地规则调整日语口语、生硬和冗长表达，文本不会上传。",
+        "zh-tw": "透過本機規則調整日文口語、生硬和冗長表達，文字不會上傳。"
+      }
+    },
+    "charset-convert": {
+      "name": {
+        "ja": "文字コード変換ツール",
+        "en": "Character Encoding Converter — UTF-8 / Shift_JIS",
+        "zh-cn": "字符编码转换｜UTF-8、Shift_JIS 与码点",
+        "zh-tw": "字元編碼轉換｜UTF-8、Shift_JIS 與碼點"
+      },
+      "desc": {
+        "ja": "UTF-8・Shift_JIS・EUC-JP・UTF-16の文字コードと16進数を変換。",
+        "en": "Convert UTF-8, Shift_JIS, EUC-JP and UTF-16 text and hexadecimal bytes.",
+        "zh-cn": "转换 UTF-8、Shift_JIS、EUC-JP、UTF-16 编码与十六进制字节。",
+        "zh-tw": "轉換 UTF-8、Shift_JIS、EUC-JP、UTF-16 編碼與十六進位位元組。"
+      }
+    },
+    "calculator": {
+      "name": {
+        "ja": "オンライン電卓｜標準・関数計算",
+        "en": "Online Calculator — Standard & Scientific",
+        "zh-cn": "在线计算器｜标准与科学计算",
+        "zh-tw": "線上計算機｜標準與科學計算"
+      },
+      "desc": {
+        "ja": "キーボード入力・履歴・関数計算に対応した無料電卓。",
+        "en": "A free calculator with keyboard input, history and scientific functions.",
+        "zh-cn": "支持键盘输入、历史记录、括号和科学函数的免费计算器。",
+        "zh-tw": "支援鍵盤輸入、歷史記錄、括號和科學函數的免費計算機。"
+      }
+    },
+    "exchange-rate": {
+      "name": {
+        "ja": "為替・通貨換算ツール",
+        "en": "Currency Converter — JPY / USD / CNY",
+        "zh-cn": "汇率换算｜日元美元人民币在线换算",
+        "zh-tw": "匯率換算｜日圓美元人民幣線上換算"
+      },
+      "desc": {
+        "ja": "主要通貨の参考レートで金額を換算。レートは外部サービスから取得します。",
+        "en": "Convert major currencies using reference rates from a public data service.",
+        "zh-cn": "使用公开数据服务的主要货币参考汇率进行换算。",
+        "zh-tw": "使用公開資料服務的主要貨幣參考匯率進行換算。"
+      }
+    },
+    "unit-convert": {
+      "name": {
+        "ja": "単位換算ツール",
+        "en": "Unit Converter — Length, Weight, Area & Temperature",
+        "zh-cn": "单位换算｜长度重量面积温度在线转换",
+        "zh-tw": "單位換算｜長度重量面積溫度線上轉換"
+      },
+      "desc": {
+        "ja": "長さ・重さ・面積・体積・温度・速度の単位を即時換算。",
+        "en": "Instantly convert length, weight, area, volume, temperature and speed units.",
+        "zh-cn": "即时换算长度、重量、面积、体积、温度和速度单位。",
+        "zh-tw": "即時換算長度、重量、面積、體積、溫度和速度單位。"
+      }
+    },
+    "tax-calc": {
+      "name": {
+        "ja": "消費税計算ツール",
+        "en": "Tax Calculator — Tax Inclusive / Exclusive",
+        "zh-cn": "消费税计算｜含税与不含税换算",
+        "zh-tw": "消費稅計算｜含稅與未稅換算"
+      },
+      "desc": {
+        "ja": "税込・税抜金額と消費税を相互計算。標準税率と軽減税率に対応。",
+        "en": "Calculate tax-inclusive, tax-exclusive and tax amounts at standard or reduced rates.",
+        "zh-cn": "计算含税、不含税金额和消费税额，支持标准与轻减税率。",
+        "zh-tw": "計算含稅、未稅金額和消費稅額，支援標準與輕減稅率。"
+      }
+    },
+    "discount-calc": {
+      "name": {
+        "ja": "割引計算ツール",
+        "en": "Discount Calculator — Sale Price & Savings",
+        "zh-cn": "折扣计算｜折后价与优惠金额",
+        "zh-tw": "折扣計算｜折後價與優惠金額"
+      },
+      "desc": {
+        "ja": "原価と割引率から割引後価格と節約額を計算。複数商品の合計にも対応。",
+        "en": "Calculate sale prices and savings from original prices and discount rates.",
+        "zh-cn": "根据原价和折扣率计算折后价与节省金额，支持多商品合计。",
+        "zh-tw": "根據原價和折扣率計算折後價與節省金額，支援多商品合計。"
+      }
+    },
+    "bmi-calc": {
+      "name": {
+        "ja": "BMI計算ツール",
+        "en": "BMI Calculator — Height & Weight",
+        "zh-cn": "BMI 计算｜身高体重健康参考",
+        "zh-tw": "BMI 計算｜身高體重健康參考"
+      },
+      "desc": {
+        "ja": "身長と体重からBMIと参考範囲を計算。健康診断の目安として利用できます。",
+        "en": "Calculate BMI and reference ranges from height and weight. General information only.",
+        "zh-cn": "根据身高体重计算 BMI 与参考范围，结果仅供健康参考。",
+        "zh-tw": "根據身高體重計算 BMI 與參考範圍，結果僅供健康參考。"
+      }
+    },
+    "interest-calc": {
+      "name": {
+        "ja": "利息計算ツール｜単利・複利",
+        "en": "Interest Calculator — Simple & Compound",
+        "zh-cn": "利息计算｜单利与复利",
+        "zh-tw": "利息計算｜單利與複利"
+      },
+      "desc": {
+        "ja": "元本・年利率・期間から単利と複利の利息を計算。",
+        "en": "Calculate simple and compound interest from principal, rate and term.",
+        "zh-cn": "根据本金、年利率和期限计算单利与复利。",
+        "zh-tw": "根據本金、年利率和期限計算單利與複利。"
+      }
+    },
+    "calendar": {
+      "name": {
+        "ja": "カレンダーツール",
+        "en": "Online Calendar — Month & Year",
+        "zh-cn": "在线日历｜月历与年历",
+        "zh-tw": "線上日曆｜月曆與年曆"
+      },
+      "desc": {
+        "ja": "月間・年間カレンダーを表示。今日の日付や祝日を確認できます。",
+        "en": "View monthly and yearly calendars with today highlighted and public holidays.",
+        "zh-cn": "查看月历和年历，突出今天并显示公众假期。",
+        "zh-tw": "查看月曆和年曆，突出今天並顯示公眾假期。"
+      }
+    },
+    "timer": {
+      "name": {
+        "ja": "タイマーツール｜無料オンライン",
+        "en": "Online Timer — Countdown Alarm",
+        "zh-cn": "在线计时器｜倒计时与响铃提醒",
+        "zh-tw": "線上計時器｜倒數與響鈴提醒"
+      },
+      "desc": {
+        "ja": "分・秒で設定できるカウントダウンタイマー。終了時に音でお知らせします。",
+        "en": "Set a countdown timer in minutes and seconds with an audible alert.",
+        "zh-cn": "按分秒设置倒计时，结束时声音提醒。",
+        "zh-tw": "依分秒設定倒數計時，結束時聲音提醒。"
+      }
+    },
+    "stopwatch": {
+      "name": {
+        "ja": "ストップウォッチ｜オンライン",
+        "en": "Online Stopwatch with Lap Times",
+        "zh-cn": "在线秒表｜计时与计次",
+        "zh-tw": "線上秒表｜計時與計次"
+      },
+      "desc": {
+        "ja": "開始・一時停止・リセットとラップタイムを記録できます。",
+        "en": "Start, pause, reset and record lap times.",
+        "zh-cn": "支持开始、暂停、重置和分阶段计次。",
+        "zh-tw": "支援開始、暫停、重設和分階段計次。"
+      }
+    },
+    "days-calc": {
+      "name": {
+        "ja": "日数計算ツール",
+        "en": "Date Difference & Day Calculator",
+        "zh-cn": "天数计算｜日期差与前后推算",
+        "zh-tw": "天數計算｜日期差與前後推算"
+      },
+      "desc": {
+        "ja": "2つの日付の間の日数や、N日前・N日後の日付を計算。",
+        "en": "Calculate days between dates or add/subtract days from a date.",
+        "zh-cn": "计算两个日期之间的天数，或推算指定日期前后若干天。",
+        "zh-tw": "計算兩個日期之間的天數，或推算指定日期前後若干天。"
+      }
+    },
+    "age-calc": {
+      "name": {
+        "ja": "年齢計算ツール",
+        "en": "Age Calculator — Birth Date to Age",
+        "zh-cn": "年龄计算｜出生日期与周岁",
+        "zh-tw": "年齡計算｜出生日期與周歲"
+      },
+      "desc": {
+        "ja": "生年月日から満年齢・数え年・干支・次の誕生日までの日数を計算。",
+        "en": "Calculate exact age, East Asian age, zodiac sign and days to next birthday.",
+        "zh-cn": "根据出生日期计算周岁、虚岁、生肖和下次生日倒计时。",
+        "zh-tw": "根據出生日期計算周歲、虛歲、生肖和下次生日倒數計時。"
+      }
+    },
+    "clock": {
+      "name": {
+        "ja": "オンライン時計｜世界時計",
+        "en": "Online Clock — Local & World Time",
+        "zh-cn": "在线时钟｜本地时间与世界时钟",
+        "zh-tw": "線上時鐘｜本地時間與世界時鐘"
+      },
+      "desc": {
+        "ja": "現在時刻を12/24時間表示で確認。主要都市の時差も表示します。",
+        "en": "View local time in 12/24-hour format and compare major world cities.",
+        "zh-cn": "查看本地当前时间，支持 12/24 小时制和世界主要城市时钟。",
+        "zh-tw": "查看本地目前時間，支援 12/24 小時制和世界主要城市時鐘。"
+      }
+    },
+    "image-compress": {
+      "name": {
+        "ja": "画像圧縮ツール",
+        "en": "Image Compressor — Reduce JPG / PNG / WebP",
+        "zh-cn": "图片压缩｜JPG PNG WebP 在线压缩",
+        "zh-tw": "圖片壓縮｜JPG PNG WebP 線上壓縮"
+      },
+      "desc": {
+        "ja": "画像をブラウザ内で圧縮。品質と最大サイズを調整し、元画像は送信しません。",
+        "en": "Compress images in your browser with quality and size controls. Files stay on your device.",
+        "zh-cn": "在浏览器内压缩图片，可调质量和尺寸，文件不会上传。",
+        "zh-tw": "在瀏覽器內壓縮圖片，可調品質和尺寸，檔案不會上傳。"
+      }
+    },
+    "image-resize": {
+      "name": {
+        "ja": "画像リサイズツール",
+        "en": "Image Resizer — Pixels & Percentage",
+        "zh-cn": "图片缩放｜像素与百分比在线调整",
+        "zh-tw": "圖片縮放｜像素與百分比線上調整"
+      },
+      "desc": {
+        "ja": "画像の幅・高さ・比率を指定してリサイズ。縦横比を固定できます。",
+        "en": "Resize images by width, height or percentage with aspect-ratio locking.",
+        "zh-cn": "按像素或百分比调整图片尺寸，可锁定宽高比。",
+        "zh-tw": "依像素或百分比調整圖片尺寸，可鎖定寬高比。"
+      }
+    },
+    "image-convert": {
+      "name": {
+        "ja": "画像変換ツール",
+        "en": "Image Converter — PNG / JPEG / WebP",
+        "zh-cn": "图片格式转换｜PNG JPEG WebP 互转",
+        "zh-tw": "圖片格式轉換｜PNG JPEG WebP 互轉"
+      },
+      "desc": {
+        "ja": "PNG・JPEG・WebP・BMP画像をブラウザ内で形式変換。",
+        "en": "Convert PNG, JPEG, WebP and BMP images in your browser.",
+        "zh-cn": "在浏览器内转换 PNG、JPEG、WebP 和 BMP 图片格式。",
+        "zh-tw": "在瀏覽器內轉換 PNG、JPEG、WebP 和 BMP 圖片格式。"
+      }
+    },
+    "pdf-compress": {
+      "name": {
+        "ja": "PDF圧縮ツール",
+        "en": "PDF Compressor — Reduce PDF File Size",
+        "zh-cn": "PDF 压缩｜在线减小 PDF 文件",
+        "zh-tw": "PDF 壓縮｜線上減小 PDF 檔案"
+      },
+      "desc": {
+        "ja": "PDFをブラウザ内で再保存して圧縮。画像中心のPDFで効果があります。",
+        "en": "Re-save PDFs in your browser to reduce file size. Best for image-heavy PDFs.",
+        "zh-cn": "在浏览器内重新保存 PDF 以压缩体积，对图片较多的文件效果更明显。",
+        "zh-tw": "在瀏覽器內重新儲存 PDF 以壓縮體積，對圖片較多的檔案效果更明顯。"
+      }
+    },
+    "pdf-merge-split": {
+      "name": {
+        "ja": "PDF結合・分割ツール",
+        "en": "PDF Merge & Split — Combine or Extract Pages",
+        "zh-cn": "PDF 合并 / 拆分｜在线处理 PDF 页面",
+        "zh-tw": "PDF 合併 / 分割｜線上處理 PDF 頁面"
+      },
+      "desc": {
+        "ja": "複数PDFの結合、ページ範囲での分割をブラウザ内で実行。",
+        "en": "Merge multiple PDFs or extract page ranges in your browser.",
+        "zh-cn": "在浏览器内合并多个 PDF 或按页码范围拆分。",
+        "zh-tw": "在瀏覽器內合併多個 PDF 或依頁碼範圍分割。"
+      }
+    },
+    "color-code": {
+      "name": {
+        "ja": "カラーコード変換ツール",
+        "en": "Color Code Converter — HEX / RGB / HSL",
+        "zh-cn": "色值转换｜HEX RGB HSL 在线互转",
+        "zh-tw": "色值轉換｜HEX RGB HSL 線上互轉"
+      },
+      "desc": {
+        "ja": "HEX・RGB・HSLの色値を相互変換。カラーピッカーにも対応。",
+        "en": "Convert HEX, RGB and HSL colors and pick colors visually.",
+        "zh-cn": "支持 HEX、RGB、HSL 色值互转和颜色选择器。",
+        "zh-tw": "支援 HEX、RGB、HSL 色值互轉和顏色選擇器。"
+      }
+    },
+    "color-palette": {
+      "name": {
+        "ja": "色見本・配色ツール",
+        "en": "Color Palette Generator — HEX Swatches",
+        "zh-cn": "色卡与配色生成器｜HEX 色值",
+        "zh-tw": "色卡與配色產生器｜HEX 色值"
+      },
+      "desc": {
+        "ja": "主色から配色を作成。色見本の確認とHEXコピーに対応。",
+        "en": "Generate harmonious palettes from a base color and copy HEX values.",
+        "zh-cn": "根据主色生成协调配色，浏览色卡并复制 HEX 色值。",
+        "zh-tw": "根據主色產生協調配色，瀏覽色卡並複製 HEX 色值。"
+      }
+    },
+    "uuid-gen": {
+      "name": {
+        "ja": "UUID生成ツール",
+        "en": "UUID v4 Generator — Bulk & Copy",
+        "zh-cn": "UUID 生成器｜批量 v4 UUID",
+        "zh-tw": "UUID 產生器｜批次 v4 UUID"
+      },
+      "desc": {
+        "ja": "UUID v4をブラウザ内で生成。批量生成・大文字小文字・コピーに対応。",
+        "en": "Generate UUID v4 values in your browser with bulk output and copy.",
+        "zh-cn": "在浏览器内生成 UUID v4，支持批量、大小写和复制。",
+        "zh-tw": "在瀏覽器內產生 UUID v4，支援批次、大小寫和複製。"
+      }
+    },
+    "hash-calc": {
+      "name": {
+        "ja": "ハッシュ値計算ツール",
+        "en": "Hash Generator — MD5 / SHA-1 / SHA-256 / SHA-512",
+        "zh-cn": "哈希计算｜MD5 SHA-256 SHA-512",
+        "zh-tw": "雜湊計算｜MD5 SHA-256 SHA-512"
+      },
+      "desc": {
+        "ja": "テキストまたはファイルからMD5・SHA-1・SHA-256・SHA-512を計算。",
+        "en": "Calculate MD5, SHA-1, SHA-256 and SHA-512 hashes from text or files.",
+        "zh-cn": "计算文本或文件的 MD5、SHA-1、SHA-256、SHA-512 哈希值。",
+        "zh-tw": "計算文字或檔案的 MD5、SHA-1、SHA-256、SHA-512 雜湊值。"
+      }
+    },
+    "encrypt-decrypt": {
+      "name": {
+        "ja": "暗号化・復号ツール",
+        "en": "Text Encrypt / Decrypt — AES & Base64",
+        "zh-cn": "文本加密 / 解密｜AES 与 Base64",
+        "zh-tw": "文字加密 / 解密｜AES 與 Base64"
+      },
+      "desc": {
+        "ja": "AES-256-CBCまたはBase64でテキストを暗号化・復号。処理はブラウザ内で完結。",
+        "en": "Encrypt and decrypt text with AES-256-CBC or Base64 locally in your browser.",
+        "zh-cn": "使用 AES-256-CBC 或 Base64 在浏览器内加密和解密文本。",
+        "zh-tw": "使用 AES-256-CBC 或 Base64 在瀏覽器內加密和解密文字。"
+      }
+    },
+    "password-gen": {
+      "name": {
+        "ja": "パスワード生成",
+        "en": "Password Generator",
+        "zh-cn": "密码生成",
+        "zh-tw": "密碼產生"
+      },
+      "desc": {
+        "ja": "安全なパスワードをブラウザ内で生成",
+        "en": "Generate secure passwords in your browser",
+        "zh-cn": "在浏览器内生成安全密码",
+        "zh-tw": "在瀏覽器內產生安全密碼"
+      }
+    },
+    "random-number": {
+      "name": {
+        "ja": "乱数生成",
+        "en": "Random Number Generator",
+        "zh-cn": "随机数生成",
+        "zh-tw": "隨機數產生"
+      },
+      "desc": {
+        "ja": "範囲と件数を指定して乱数を生成",
+        "en": "Generate random numbers in a chosen range",
+        "zh-cn": "按范围和数量生成随机数",
+        "zh-tw": "依範圍和數量產生隨機數"
+      }
+    },
+    "short-url": {
+      "name": {
+        "ja": "URL短縮",
+        "en": "URL Shortener",
+        "zh-cn": "短链接生成",
+        "zh-tw": "短網址產生"
+      },
+      "desc": {
+        "ja": "長いURLを短縮してQRコードも作成",
+        "en": "Shorten long URLs and create QR codes",
+        "zh-cn": "缩短长网址并生成二维码",
+        "zh-tw": "縮短長網址並產生 QR Code"
+      }
+    }
+  },
+  "libraries": [
+    "qrcode.js"
+  ]
+}

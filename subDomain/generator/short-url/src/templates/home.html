@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{t.home.meta_title}}</title>
+<meta name="description" content="{{t.home.meta_desc}}" />
+{{hreflang}}
+<link rel="canonical" href="{{canonical}}" />
+<link rel="stylesheet" href="{{base}}/css/style.css" />
+{{jsonld}}
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{site}}/">{{t.common.brand}}</a>
+    <nav class="langs" aria-label="Language">
+      {{langlinks}}
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <h1>{{t.home.h1}}</h1>
+  <p class="lead">{{t.home.lead}}</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="long-url">{{t.home.url_label}}</label>
+      <div class="input-row">
+        <input type="url" id="long-url" placeholder="{{t.home.url_placeholder}}"
+               autocomplete="off" spellcheck="false" inputmode="url" />
+        <button type="button" class="primary" id="btn-shorten">{{t.home.shorten_btn}}</button>
+      </div>
+      <p class="err" id="err" hidden></p>
+    </div>
+  </section>
+
+  <section class="card result" id="result" hidden>
+    <h2>{{t.home.result_title}}</h2>
+    <div class="link-row">
+      <a id="short-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <button type="button" class="ghost" id="btn-copy">{{t.home.copy}}</button>
+    </div>
+    <div class="meta">
+      <span class="clicks">{{t.home.clicks}}: <b id="clicks">0</b>{{t.home.clicks_unit}}</span>
+    </div>
+    <div class="qr-block">
+      <div id="qr" class="qr"></div>
+      <div class="qr-side">
+        <p class="qr-hint">{{t.home.qr_hint}}</p>
+        <button type="button" class="ghost" id="btn-qr">{{t.home.qr_download}}</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="privacy">{{t.home.privacy}}</p>
+  <p class="retention">{{t.home.retention}}</p>
+  <p class="back"><a href="{{site}}/">{{t.common.back_hub}} →</a></p>
+</main>
+
+<footer class="site-footer">
+  <p>{{t.common.rights}}</p>
+</footer>
+
+<script>window.__BASE__ = "{{base}}";</script>
+<script>window.__I18N__ = {
+  shortening: {{json_shortening}},
+  copied: {{json_copied}},
+  copy: {{json_copy}},
+  shortenBtn: {{json_shorten_btn}},
+  errEmpty: {{json_err_empty}},
+  errInvalid: {{json_err_invalid}},
+  errFailed: {{json_err_failed}}
+};</script>
+<script src="{{base}}/js/qrcode.js"></script>
+<script src="{{base}}/js/tool.js"></script>
+</body>
+</html>

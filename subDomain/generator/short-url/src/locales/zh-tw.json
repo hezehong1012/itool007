@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "全部工具",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "短網址產生器｜免費縮短網址並產生 QR Code【tools007】",
+    "meta_desc": "免費縮短長網址，即時產生短網址與 QR Code，並統計點擊次數。無需註冊，開啟即用。",
+    "h1": "短網址產生器",
+    "lead": "貼上長網址，即可快速產生短網址與 QR Code。",
+    "url_label": "要縮短的網址",
+    "url_placeholder": "https://example.com/一個很長的路徑...",
+    "shorten_btn": "產生短網址",
+    "shortening": "產生中...",
+    "result_title": "你的短網址",
+    "result_placeholder": "產生的短網址會顯示在這裡。",
+    "copy": "複製",
+    "copied": "已複製",
+    "qr_title": "QR Code",
+    "qr_download": "下載 QR Code",
+    "qr_hint": "掃描或下載短網址對應的 QR Code。",
+    "clicks": "點擊次數",
+    "clicks_unit": "次",
+    "privacy": "免費 · 無需註冊 · 自動統計點擊次數",
+    "retention": "短網址保留時間為 1 年，到期後自動刪除。",
+    "err_empty": "請輸入網址。",
+    "err_invalid": "請輸入有效的網址（http:// 或 https://）。",
+    "err_failed": "產生失敗，請重試。"
+  }
+}

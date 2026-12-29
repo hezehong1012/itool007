@@ -1,0 +1,104 @@
+/* tools007 short-url — システムフォントのみ・外部リクエストなし */
+:root {
+  --blue: #159a62;
+  --blue-dark: #0d7d4d;
+  --ink: #17211b;
+  --muted: #68756e;
+  --line: #dfe7e2;
+  --bg: #f7faf8;
+  --soft: #f3f7f5;
+  --green: #159a62;
+  --green-dark: #0d7d4d;
+  --green-soft: #eaf8f1;
+  --red: #c0392b;
+  --shadow: 0 12px 36px rgba(22,55,37,.07);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "PingFang SC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--green-dark); }
+
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner {
+  max-width: 720px; margin: 0 auto; padding: .75rem 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 1.1rem; text-decoration: none; color: var(--green-dark); }
+.langs { display: flex; gap: .3rem; flex-wrap: wrap; }
+.langs a {
+  font-size: .8rem; text-decoration: none; color: var(--muted);
+  padding: .2em .55em; border-radius: 6px; border: 1px solid transparent;
+}
+.langs a:hover { background: var(--soft); }
+.langs a.current { color: var(--blue); font-weight: 700; border-color: var(--line); background: #fff; }
+
+.page { max-width: 720px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
+.lead { color: var(--muted); margin: 0 0 1.4rem; font-size: .95rem; }
+
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 1.3rem 1.4rem; margin-bottom: 18px;
+}
+.field label { display: block; font-weight: 700; margin-bottom: .55rem; }
+.input-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.input-row input {
+  flex: 1; min-width: 220px; font: inherit; font-size: .95rem;
+  padding: .6rem .75rem; border: 1px solid #cfdad3; border-radius: 8px;
+}
+.input-row input:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+.err { color: var(--red); font-size: .85rem; font-weight: 600; margin: .6rem 0 0; }
+
+.primary {
+  font: inherit; font-weight: 700; cursor: pointer; color: #fff;
+  background: var(--blue); border: 1px solid var(--blue); border-radius: 8px;
+  padding: .6em 1.25em; font-size: 1rem;
+}
+.primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.primary:disabled { opacity: .6; cursor: default; }
+
+.result h2 { font-size: 1.05rem; margin: 0 0 .8rem; }
+.link-row { display: flex; gap: .6rem; align-items: stretch; flex-wrap: wrap; }
+.link-row a {
+  flex: 1; min-width: 220px; word-break: break-all;
+  background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+  padding: .55em .7em; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: .95rem; font-weight: 700;
+}
+.ghost {
+  font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
+  background: #fff; color: var(--blue); border: 1px solid var(--blue);
+  border-radius: 8px; padding: .5em 1em;
+}
+.ghost:hover { background: var(--soft); }
+.meta { margin-top: .7rem; }
+.clicks { color: var(--muted); font-size: .85rem; }
+.clicks b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.qr-block { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; flex-wrap: wrap; }
+.qr {
+  width: 132px; height: 132px; flex: none; background: #fff;
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px;
+}
+.qr:empty { display: none; }
+.qr canvas, .qr img { width: 100%; height: 100%; display: block; }
+.qr-side { flex: 1; min-width: 160px; }
+.qr-hint { color: var(--muted); font-size: .85rem; margin: 0 0 .6rem; }
+
+.privacy { color: #2e7d4f; font-size: .8rem; font-weight: 600; text-align: center; margin: 1.2rem 0 0; }
+.retention { color: var(--muted); font-size: .78rem; text-align: center; margin: .35rem 0 0; }
+.back { text-align: center; font-size: .88rem; margin-top: 1rem; }
+.site-footer { border-top: 1px solid var(--line); background: #fff; text-align: center; padding: 1rem; font-size: .78rem; color: var(--muted); }
+.site-footer p { margin: 0; }
+
+@media (max-width: 520px) {
+  .header-inner, .page { padding-left: 14px; padding-right: 14px; }
+  .card { padding: 1rem; }
+  .input-row input { min-width: 100%; }
+}
